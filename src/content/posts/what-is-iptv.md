@@ -4,6 +4,7 @@ seoTitle: "What Is IPTV? How It Works, Costs and Risks"
 description: "IPTV is TV sent over the internet. Learn how it works, what speed and budget you need, and how to tell a legal service from a risky one."
 topic: start-here
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: tv
 order: 1
 related: ['free-iptv', 'best-iptv-service', 'is-iptv-legal']
@@ -25,6 +26,21 @@ With cable, every channel comes down the wire and your box tunes to one. With IP
 4. It keeps a few seconds in reserve, called a buffer, to cover hiccups.
 
 That reserve explains two everyday annoyances. When it runs dry, you see the spinning circle, better known as [buffering](/iptv-buffering/). And because it exists, your neighbor with an antenna may cheer for a goal before you see it.
+
+Many live streams use a method called HLS, described in [a public internet standard](https://datatracker.ietf.org/doc/html/rfc8216.html). It is why IPTV works on almost any phone or TV: the pieces travel like ordinary web pages.
+
+## IPTV, cable, antenna and Netflix compared
+
+| | IPTV service | Cable or satellite | Antenna | Netflix and similar |
+| --- | --- | --- | --- | --- |
+| How it arrives | Internet | Cable or dish | Over the air | Internet |
+| Live channels | Yes | Yes | Local ones | A few events |
+| Needs an installer | No | Often | No | No |
+| Monthly bill | Free to about $100 | Usually the highest | None | Yes |
+| Works if the internet is down | No | Often | Yes | No |
+| Delay behind live | Longest | Short | Shortest | Not relevant |
+
+There are also two flavors of IPTV itself. Some phone companies send TV over their **own private network**, usually with a box they supply. Most services today run over the **open internet**, so you can use them on any connection. You may see the second kind called OTT.
 
 ## The three kinds of IPTV
 
@@ -48,7 +64,16 @@ If you install a player and see an empty screen, it is not broken. It is a TV se
 
 As a rule of thumb, allow about 10 Mbps per HD screen and 25 Mbps per 4K screen. Stability matters more than the headline number. A steady 25 Mbps beats 300 Mbps that drops every few minutes.
 
-Watch your data cap too. An HD stream at 5 Mbps uses roughly 2.25 GB an hour. Three hours a day is about 200 GB a month, for one TV.
+Watch your data cap too. Here is what one TV uses at three hours a day:
+
+| Stream | Per hour | Per month |
+| --- | --- | --- |
+| 3 Mbps, basic HD | 1.35 GB | About 120 GB |
+| 5 Mbps, good HD | 2.25 GB | About 200 GB |
+| 8 Mbps, high-quality HD | 3.6 GB | About 325 GB |
+| 25 Mbps, 4K | 11.25 GB | About 1,010 GB |
+
+Two TVs in 4K can pass a 1 TB cap in about two weeks. If you have a cap, set the app to HD. On a normal-sized TV from the sofa, many people will not notice.
 
 ## What does IPTV cost?
 
@@ -59,6 +84,26 @@ That gives you a useful smell test. If licensed companies charge $25 to $100, so
 ## Is IPTV legal?
 
 The technology is legal. The question is [whether the company has the rights](/is-iptv-legal/) to the channels it sends you. Look for a named company, an app in the official stores, normal card payments and a believable channel list.
+
+You can check a seller in two minutes:
+
+| Good sign | Warning sign |
+| --- | --- |
+| Company name and address on the site | Only a chat link to contact |
+| Pays by card with a receipt | Crypto or gift cards only |
+| A list of channels for your country | "20,000 channels, all countries" |
+| Local channels depend on your ZIP code | Every sport and movie channel for $10 |
+| Known for years under one name | New web address every few months |
+
+One warning sign can be innocent. Three together are not.
+
+## What do you need at home?
+
+- **A screen that runs apps.** A smart TV from the last five years or so, or a streaming stick in the HDMI port.
+- **A steady connection.** Use a network cable for the main TV if you can. If not, put the router in the same room or the next one.
+- **One account.** Either a TV service login, or your own playlist and a player.
+
+That is the whole list. You do not need a "loaded" box from a marketplace, a VPN or a technician.
 
 ## Where to start
 

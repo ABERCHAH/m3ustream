@@ -4,6 +4,7 @@ seoTitle: "IPTV on Samsung and LG TV: Three Ways That Work"
 description: "Watch IPTV on a Samsung or LG smart TV with a store app or a streaming stick. Learn how MAC-code apps work and what to check before uploading a playlist."
 topic: devices
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: tv
 order: 18
 related: ['best-iptv-player', 'iptv-on-apple-tv', 'iptv-epg']
@@ -37,7 +38,13 @@ Several playlist players exist for these TVs, including SS IPTV and Smart IPTV. 
 Before you do it, know two things:
 
 - **You are giving your playlist to the app maker.** If the link contains your username and password, they can see it.
-- **Some apps charge once per TV after a trial.** Test your real playlist during the trial, not a sample.
+- **Some apps charge once per TV after a trial.** Smart IPTV, for example, has been [reported at €5.49 once per TV after a seven-day trial](https://www.firesticktricks.com/smart-iptv.html). Test your real playlist during the trial, not a sample.
+
+### Check the app's age before you pay
+
+A listing in the store does not mean anyone still looks after the app. Samsung's page for [IPTV Smarters Pro](https://www.samsung.com/us/appstore/app/G20264015560), for instance, showed a last update of May 2023 when we checked in December 2026. It may still work well for you, but do not count on fixes.
+
+So look at the date first, and prefer an app with a working support page.
 
 ## Route 3: a streaming stick
 

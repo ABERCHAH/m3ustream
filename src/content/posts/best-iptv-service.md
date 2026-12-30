@@ -4,6 +4,7 @@ seoTitle: "Best IPTV Services in the USA (2026): Legal Picks"
 description: "Compare the best legal IPTV services in the USA by real yearly cost, channels and screens, plus a 10-minute test to find the cheapest one for you."
 topic: tv-services
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: compare
 order: 3
 related: ['is-iptv-legal', 'free-iptv', 'iptv-firestick']
@@ -56,6 +57,30 @@ It looks like the priciest pick, but it includes Disney+ and ESPN Select. Subtra
 
 Unlimited streams at home is the reason to choose it. Watch the regional sports fee on the larger packages.
 
+## When each one is the wrong choice
+
+Reviews rarely say this part, so here it is.
+
+| Service | Skip it if |
+| --- | --- |
+| Philo | Anyone at home watches live sports or the big four networks |
+| Sling Orange | Two people want to watch different things at once |
+| Sling Blue | ESPN is the reason you are paying |
+| Fubo | You need TNT, TBS, USA or CNN |
+| YouTube TV | You watch the same six channels and none are sports |
+| DIRECTV | You have one TV and watch alone |
+| Hulu + Live TV | Three or more people watch at the same time |
+
+## Three cheaper ways to build it yourself
+
+These use the prices above, before tax and fees.
+
+**Philo plus an antenna.** About $325 to $350 in the first year and $300 after that. An antenna can bring in ABC, CBS, FOX and NBC if you live within range of the towers. Compared with YouTube TV, you save roughly $730 or more in year one. You give up ESPN and most cable news.
+
+**Both Sling plans plus an antenna.** About $757 to $782 in the first year. This covers ESPN, news and many entertainment channels, and the antenna fills the CBS gap. It takes more fiddling, because you switch between two inputs.
+
+**Pay for sports only in season.** YouTube TV for five months costs about $450. Philo for the other seven costs $175. That is $625 for the year instead of $1,080, a saving of about $455. Put both change dates in your calendar on the day you sign up.
+
 ## The five-channel test
 
 Before you sign up, do this. It takes ten minutes and can save hundreds of dollars.
@@ -67,6 +92,20 @@ Before you sign up, do this. It takes ten minutes and can save hundreds of dolla
 5. Start its free trial in a week you will really watch, and set a reminder to cancel.
 
 Trials at the time of writing: YouTube TV offers 10 days, Philo seven and DIRECTV five. Sling has none.
+
+## Before you type in your card number
+
+1. **Read the second price.** The large number is often for new customers. Find what you pay in month four.
+2. **Look for a regional sports fee.** It is easy to miss, and it can add more than $15 a month.
+3. **Check how to cancel now, not later.** Find the page before you subscribe.
+4. **Sign up on the company's website.** It is usually simpler to cancel there than through a TV or phone store.
+5. **Test it at 8 p.m. on the oldest TV in the house.** If it copes there, it copes everywhere.
+
+## How these services were chosen
+
+We looked for a known company, its own app, public US prices and a channel list that matches that price. We compared published prices and channel counts, using the sources linked on this page. We did not run a lab test, and we do not claim a winner for picture quality. No company paid to be here.
+
+Prices change often. The date at the top shows when this page was last reviewed.
 
 ## Why the $10 services are not on this list
 

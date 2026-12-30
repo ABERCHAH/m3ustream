@@ -4,6 +4,7 @@ seoTitle: "M3U vs Xtream Codes: Which Login Should You Use?"
 description: "M3U is one link. Xtream Codes is a server, username and password. See how each handles guides, catch-up and safety, and how to switch between them."
 topic: players-playlists
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: swap
 order: 20
 related: ['m3u-iptv-playlist', 'iptv-smarters-failed-to-authorize', 'iptv-epg']
@@ -28,7 +29,7 @@ Neither gives you better picture quality. They are two doors into the same build
 
 ## Where the names come from
 
-M3U is a very old playlist format, first used for music. Xtream Codes was the name of software that TV sellers used to manage customers. The company behind it was shut down in a police operation in 2019. The login style lived on, and players still use the name.
+M3U is a very old playlist format, first used for music. Xtream Codes was the name of software that TV sellers used to manage customers. [Italian police shut the platform down in September 2019](https://www.ansa.it/amp/english/news/general_news/2019/09/18/clampdown-on-pirate-tv-streaming_eddb13f3-2cad-47f2-96c2-65c4ccdd48cf.html). The login style lived on, and players still use the name.
 
 That history is worth knowing. The login method is only a technical format, and it is legal. But seeing "Xtream Codes" tells you nothing about whether a provider is licensed. [Check the provider](/is-iptv-legal/) separately.
 
@@ -45,6 +46,16 @@ http://example.com:8080/get.php?username=anna&password=1234&type=m3u_plus
 - Password: `1234`
 
 Type those into the Xtream login screen of your player. If it fails, the provider may not support it for your account.
+
+## Going the other way: turn a login into a link
+
+Some players, VLC among them, have no username screen. On many servers you can build the link yourself from the same three details:
+
+```text
+http://SERVER:PORT/get.php?username=YOURNAME&password=YOURPASS&type=m3u_plus&output=ts
+```
+
+If the server answers with a text file that starts with `#EXTM3U`, paste the same address into your player. If it answers with an error, that provider has switched links off, and you need a player with a username screen.
 
 ## Both can expose your password
 

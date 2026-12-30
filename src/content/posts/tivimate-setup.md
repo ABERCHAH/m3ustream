@@ -4,6 +4,7 @@ seoTitle: "TiviMate Setup Guide: Playlist, Guide and Premium"
 description: "Set up TiviMate on Android TV or Google TV. Add your playlist and guide, hide the clutter and work out if Premium is worth paying for."
 topic: players-playlists
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: guide
 order: 21
 related: ['best-iptv-player', 'm3u-vs-xtream-codes', 'iptv-firestick']
@@ -17,12 +18,24 @@ It includes no channels. Anyone selling "TiviMate with channels" is selling you 
 
 <figure><img src="/images/diagrams/tivimate-setup.svg" width="720" height="654" loading="lazy" decoding="async" alt="TiviMate setup: install from Google Play, add a playlist, add a guide, then hide groups and mark favorites"><figcaption>Do not skip the last step.</figcaption></figure>
 
-1. Install **TiviMate IPTV Player** from Google Play on the TV device.
+1. Install **TiviMate IPTV Player** from [Google Play](https://play.google.com/store/apps/details?id=ar.tvplayer.tv) on the TV device. The developer shown should be Armobsoft FZE.
 2. Open it and choose **Add playlist**.
 3. Pick **M3U playlist** or **Xtream Codes**. Not sure? See [which login to use](/m3u-vs-xtream-codes/).
 4. Enter your details and give the playlist a name.
 5. Add a guide link if you were given one.
 6. Wait for the first load to finish before you press anything.
+
+## If you cannot find TiviMate in the store
+
+First, search on the TV, not on your phone. The app is made for Android TV, so a phone may not offer it.
+
+It has also gone missing for everyone. In July 2026 [the listing disappeared from Google Play](https://free-codecs.com/news/tivimate-has-vanished-from-the-play-store-again.htm) without a public explanation, although installed copies kept working. When we looked at a saved copy of the listing from late October 2026, [it was back](https://play.google.com/store/apps/details?id=ar.tvplayer.tv), with an update dated June 22.
+
+So if it is gone when you read this:
+
+- **Already installed? Leave it alone.** Do not uninstall it to "refresh" it, because you may not get it back.
+- **Do not grab a file from the first search result.** Modified copies are common, and a TV app does not need your contacts or messages.
+- **Use another player for now.** Our [player guide](/best-iptv-player/) has options, and your playlist works in any of them.
 
 ## The ten-minute tidy
 
@@ -35,9 +48,9 @@ Someone else at home should now be able to use it without calling you. That is t
 
 ## Is TiviMate Premium worth it?
 
-Premium adds things like recording, several playlists, multiview and catch-up options. It was reported at about $9.99 a year or $33.99 for life in the US in October 2026, covering up to five devices. Prices vary by country, so check inside the official app.
+Premium adds things like recording, several playlists, multiview and catch-up options. The Google Play page does not show the price, and it varies by country, so look inside the app before you decide.
 
-At those prices, lifetime becomes cheaper in the fourth year: four yearly payments come to $39.96.
+There is a quick way to choose between yearly and lifetime: divide the lifetime price by the yearly price. If the answer is 3.4, lifetime pays off in the fourth year. Then ask if you expect to keep the same kind of TV device that long.
 
 | You | Verdict |
 | --- | --- |
@@ -46,7 +59,7 @@ At those prices, lifetime becomes cheaper in the fourth year: four yearly paymen
 | Want to record | Premium, and plan for storage |
 | Are not sure you will keep it | Pay for one year first |
 
-Buy it only through the TiviMate app or its official Companion app. Cheap codes and "cracked premium" files are a good way to lose money or invite malware.
+Buy it only through the official TiviMate app, and keep the receipt. If Premium stops being recognized, sign in with the Google account that paid before you buy again. Cheap codes and "cracked premium" files are a good way to lose money or invite malware.
 
 ## Can you use it on a Fire TV Stick?
 
@@ -64,7 +77,7 @@ Only on models that run Fire OS and allow outside apps. Newer sticks with Vega O
 
 ## Quick answers
 
-**Is TiviMate legal?** Yes. It is a player.
+**Is TiviMate legal?** Yes. It is a player, and [its store page](https://play.google.com/store/apps/details?id=ar.tvplayer.tv) says it provides no content.
 
 **Is there an iPhone version?** No. Similar names in Apple's store come from other developers.
 

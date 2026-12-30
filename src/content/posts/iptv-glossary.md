@@ -4,6 +4,7 @@ seoTitle: "IPTV Glossary: 30 Terms Explained in Plain English"
 description: "Look up IPTV terms such as M3U, EPG, Xtream Codes, bitrate and multicast. Short, plain definitions, each with the reason it matters to you."
 topic: start-here
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: book
 order: 23
 related: ['what-is-iptv', 'm3u-iptv-playlist', 'm3u-vs-xtream-codes']
@@ -20,10 +21,10 @@ Use your browser's find command (Ctrl + F, or Command + F on a Mac) to jump to a
 ## Playlists and logins
 
 - **M3U:** a text file listing stream addresses. [Learn to read one](/m3u-iptv-playlist/).
-- **M3U8:** an M3U saved as UTF-8 text. Also used inside a single live stream.
+- **M3U8:** an M3U saved as UTF-8 text. [The HLS standard](https://datatracker.ietf.org/doc/html/rfc8216.html) uses the same format inside a single live stream.
 - **Playlist URL:** a web link to an M3U, so your player can refresh it.
 - **Xtream Codes:** a login made of a server, username and password. [Compare it with M3U](/m3u-vs-xtream-codes/).
-- **Portal or MAC login:** access tied to a box's network ID instead of a password.
+- **Portal or MAC login:** access tied to a box's network ID instead of a password. Common on MAG set-top boxes.
 - **MAC address:** the ID of a network device, such as `00:1A:2B:3C:4D:5E`.
 - **Group title:** the folder a channel appears in.
 - **Connection limit:** how many screens may play at once on your account.
@@ -56,8 +57,8 @@ Use your browser's find command (Ctrl + F, or Command + F on a Mac) to jump to a
 
 ## Network and professional terms
 
-- **HLS:** a way of sending video in small pieces over the web.
-- **Multicast:** one stream shared by many screens on a private network.
+- **HLS:** HTTP Live Streaming, a way of sending video in small pieces over the web. Reliable, but often many seconds behind live.
+- **Multicast:** one stream shared by many screens on a private network. Its helper, **IGMP snooping**, [stops the stream reaching devices that did not ask for it](https://www.cisco.com/assets/sol/sb/Switches_Emulators_v2_2_015/help/nk_configuring_multicast_forwarding05.html).
 - **Unicast:** a separate stream for every viewer.
 - **Encoder:** a device that turns video into a network stream. [How to choose one](/iptv-encoder/).
 - **Headend:** the central system that feeds TV to a building. [How it works](/iptv-headend/).

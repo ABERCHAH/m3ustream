@@ -4,6 +4,7 @@ seoTitle: "Best IPTV Player for Every Device: Honest Picks"
 description: "Find the best IPTV player for Android TV, PC, Apple TV, Samsung, Fire TV or Roku, plus five checks before you pay and how to spot fake apps."
 topic: players-playlists
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: player
 order: 9
 related: ['m3u-iptv-playlist', 'iptv-firestick', 'iptv-on-roku']
@@ -21,7 +22,7 @@ One thing first: a player does not include channels. If an app promises both the
 | VLC           | Windows, Mac, Linux       | Testing a link in seconds       | No real TV guide         |
 | Kodi          | Computers, Android TV     | Free, with a full guide         | Setup takes patience     |
 | Jellyfin      | Every screen in the house | One setup shared by all devices | Needs a computer left on |
-| IPTV Smarters | Phones and TVs            | Username and password logins    | Many copycat apps        |
+| IPTV Smarters | People who already have it | Username and password logins    | Removed from major stores |
 
 This is a comparison of what each player is designed to do, not a lab test.
 
@@ -33,7 +34,7 @@ This is a comparison of what each player is designed to do, not a lab test.
 
 It is built for a remote and a big screen. You get favorites, several playlists, a scheduled guide and catch-up when your source supports it. Its developer says plainly that it provides no channels and is not optimized for phones and tablets.
 
-Our [TiviMate setup](/tivimate-setup/) covers the first ten minutes. Use the free version for a week. Pay only when you hit a limit that bothers you.
+Its [Google Play page](https://play.google.com/store/apps/details?id=ar.tvplayer.tv) showed a June 2026 update when we last saw it. The listing has disappeared before, so if you have it, keep it installed. Our [TiviMate setup](/tivimate-setup/) covers the first ten minutes. Use the free version for a week. Pay only when you hit a limit that bothers you.
 
 ### Windows, Mac or Linux: VLC, then Kodi
 
@@ -52,6 +53,12 @@ Many smart TV players ask you to upload your playlist to their website, because 
 ### Fire TV and Roku: check before you choose
 
 [Newer Fire TV Sticks](/iptv-firestick/) only accept apps from Amazon’s Appstore, and [Roku is unreliable with playlists](/iptv-on-roku/). Look up your exact model before you settle on a player.
+
+### What happened to IPTV Smarters?
+
+Older guides recommend it for everything. In March 2026 it was one of [36 IPTV apps removed from Google Play and Apple's App Store](https://indiantelevision.com/iworld/jiostar-removes-36-iptv-apps-from-google-play-and-app-store/) after a broadcaster's complaint. Similar names in the stores can belong to other companies.
+
+If yours still works, there is no need to rush. If you are starting fresh, pick something you can update from an official store. Moving is easy, because your login belongs to your TV provider and not to the app.
 
 ## Five things worth checking before you pay
 

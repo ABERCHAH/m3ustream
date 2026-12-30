@@ -4,6 +4,7 @@ seoTitle: "IPTV on Apple TV and iPhone: Pick a Good App"
 description: "Set up IPTV on Apple TV, iPhone or iPad. Judge a player app in five minutes, sync it between devices and avoid costly weekly subscriptions."
 topic: devices
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 art: phone
 order: 19
 related: ['best-iptv-player', 'm3u-iptv-playlist', 'iptv-samsung-lg-tv']
@@ -40,7 +41,7 @@ Good Apple players accept both. If you have a choice, the username login often l
 
 ## Picture settings that matter
 
-On the Apple TV, open **Settings > Video and Audio** and turn on **Match Content** for both range and frame rate. Sport and European channels look smoother. The screen may go black for a second when you change channel, which is normal.
+On the Apple TV, open **Settings > Video and Audio** and turn on **Match Content** for both range and frame rate. Sport and European channels look smoother. [Apple says](https://support.apple.com/en-sa/102277) the screen may go blank or flicker briefly when it switches, so that is normal.
 
 ## Can you just use AirPlay?
 
@@ -56,7 +57,7 @@ VLC also has free iPhone and Apple TV versions. It is handy for testing one stre
 
 **It stops when the phone locks.** Look for a background play or picture-in-picture setting.
 
-**The app vanished from the store.** Apple removes apps, and developers give up. Keep a copy of your playlist link so you can move on quickly.
+**The app vanished from the store.** It happens. In March 2026 [36 IPTV apps were removed](https://indiantelevision.com/iworld/jiostar-removes-36-iptv-apps-from-google-play-and-app-store/) from Apple's and Google's stores in one go, after a broadcaster complained. Developers also give up. If the app still works on your device, do not delete it. Keep a copy of your playlist link so you can move on quickly.
 
 ## Quick answers
 
