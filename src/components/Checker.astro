@@ -1,0 +1,73 @@
+---
+import texts from '../checker-text.json';
+import { SITE } from '../site.config.mjs';
+import { UI } from '../i18n.mjs';
+const { lang = 'en' } = Astro.props;
+const T = texts[lang as 'en'], u = UI[lang as 'fr'], home = lang === 'en' ? '/' : `/${lang}/`;
+const sample = `#EXTM3U\n#EXTINF:-1 tvg-id="news.example" group-title="News",Example News\nhttps://example.com/live/news.m3u8\n#EXTINF:-1 group-title="News",No guide ID\nhttps://example.com/live/two.m3u8\n#EXTINF:-1 tvg-id="lost.example",Channel with no address\n#EXTINF:-1 tvg-id="copy.example",Duplicate\nhttps://example.com/live/news.m3u8`;
+const code = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href={home}>{u.home ?? 'Home'}</a></li><li aria-current="page">{u.checker}</li></ol></nav>
+<div class="wrap simple prose tool" id="checker" data-t={JSON.stringify(T)}>
+  <h1>{T.h1}</h1>
+  <p>{T.intro}</p>
+  <label for="src">{T.label}</label>
+  <textarea id="src" dir="ltr" spellcheck="false" autocomplete="off" placeholder="#EXTM3U"></textarea>
+  <div class="actions"><button class="btn" id="run" type="button">{T.run}</button><button class="btn alt" id="demo" type="button" data-sample={sample}>{T.demo}</button><label class="btn alt pick" for="file">{T.open}</label><input class="vh" id="file" type="file" accept=".m3u,.m3u8,.txt" /></div>
+  <div id="out" aria-live="polite"></div>
+  <h2>{T.what}</h2>
+  <ul>{[T.li1, T.li2, T.li3, T.li4, T.li5].map((s) => <li set:html={code(s)} />)}</ul>
+  <h2>{T.cannot}</h2>
+  <p>{T.cannotp}</p>
+  <p><a href={`${home}m3u-iptv-playlist/`}>{lang === 'en' ? 'Read the M3U playlist guide' : u.short[0]}</a></p>
+</div>
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const T = JSON.parse($('checker').dataset.t!) as Record<string, string>, fill = (s: string, n: number) => s.replace('{n}', String(n));
+  const src = $('src') as HTMLTextAreaElement, out = $('out'), file = $('file') as HTMLInputElement;
+  type Issue = { line: number; text: string };
+  function check(raw: string) {
+    const issues: Issue[] = [], add = (line: number, text: string) => issues.push({ line, text });
+    if (raw.charCodeAt(0) === 0xfeff) { add(1, T.bom); raw = raw.slice(1); }
+    const lines = raw.split(/\r\n|\n|\r/);
+    if (/^\s*<(!doctype|html)/i.test(raw)) return { issues: [{ line: 1, text: T.html }], channels: 0, groups: 0, noId: 0, clean: '' };
+    if (!/^#EXTM3U/.test(lines[0])) add(1, T.first);
+    let info: { line: number; text: string; extra: string[] } | null = null, channels = 0, noId = 0, creds = 0; const groups = new Set<string>(), seen = new Map<string, number>();
+    const clean = [/^#EXTM3U/.test(lines[0]) ? lines[0] : '#EXTM3U'];
+    lines.forEach((l, i) => {
+      const n = i + 1, t = l.trim(); if (!t || (i === 0 && t.startsWith('#EXTM3U'))) return;
+      if (t.startsWith('#EXTINF')) { if (info) add(info.line, T.noaddr); info = { line: n, text: t, extra: [] }; if (!/^#EXTINF:\s*-?\d/.test(t)) add(n, T.colon); if (!t.includes(',')) add(n, T.comma); return; }
+      if (t.startsWith('#')) { info?.extra.push(t); return; }
+      if (!/^[a-z][a-z\d+.-]*:\/\//i.test(t)) add(n, T.full);
+      if (/[?&](username|password)=/i.test(t)) creds++;
+      channels++;
+      if (!info) add(n, T.noinf);
+      else { if (!/tvg-id="[^"]+"/.test(info.text)) noId++; const g = info.text.match(/group-title="([^"]+)"/); g?.[1].split(';').forEach((x) => groups.add(x.trim())); }
+      if (seen.has(t)) add(n, fill(T.same, seen.get(t)!)); else { seen.set(t, n); if (/^[a-z][a-z\d+.-]*:\/\//i.test(t)) clean.push(info ? info.text : `#EXTINF:-1,Channel ${channels}`, ...(info?.extra ?? []), t); }
+      info = null;
+    });
+    if (info) add((info as { line: number }).line, T.noaddr);
+    if (creds) add(0, fill(T.creds, creds));
+    issues.sort((a, b) => a.line - b.line);
+    return { issues, channels, groups: groups.size, noId, clean: clean.join('\n') + '\n' };
+  }
+  const el = (tag: string, text = '') => { const e = document.createElement(tag); e.textContent = text; return e; };
+  function show() {
+    out.replaceChildren();
+    if (!src.value.trim()) { out.append(el('p', T.empty)); src.focus(); return; }
+    const r = check(src.value);
+    out.append(el('h2', r.issues.length ? fill(T.found, r.issues.length) : T.none));
+    const dl = el('dl'); dl.className = 'sum';
+    for (const [k, v] of [[T.channels, r.channels], [T.groups, r.groups], [T.noId, r.noId]]) { const d = el('div'); d.append(el('dt', String(k)), el('dd', String(v))); dl.append(d); }
+    out.append(dl);
+    if (r.issues.length) {
+      const tb = el('table'), h = el('thead'), hr = el('tr'), b = el('tbody'); for (const x of [T.line, T.problem]) { const th = el('th', x); th.setAttribute('scope', 'col'); hr.append(th); } h.append(hr);
+      r.issues.slice(0, 200).forEach((i) => { const tr = el('tr'); tr.append(el('td', i.line ? String(i.line) : T.all), el('td', i.text)); b.append(tr); }); tb.append(h, b); out.append(tb);
+      if (r.issues.length > 200) out.append(el('p', `200 / ${r.issues.length}`));
+    }
+    if (r.channels) { const p = el('p'), btn = el('button', T.dl) as HTMLButtonElement; btn.className = 'btn'; btn.type = 'button'; btn.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.clean], { type: 'audio/x-mpegurl' })); a.download = 'cleaned-playlist.m3u'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }; p.append(btn); out.append(p, el('p', T.dlnote)); }
+  }
+  $('run').addEventListener('click', show);
+  $('demo').addEventListener('click', (e) => { src.value = (e.currentTarget as HTMLElement).dataset.sample!; show(); });
+  file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) { src.value = await f.text(); show(); } });
+</script>

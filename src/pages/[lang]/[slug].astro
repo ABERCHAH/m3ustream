@@ -30,7 +30,7 @@ const schema = [
     </header>
     <aside class="side" aria-label={u.contents}><Toc title={u.contents} headings={headings} /></aside>
     <div class="prose"><Content /><p class="note">{u.note} <a href={`/${post.id}/`} hreflang="en">{u.orig}</a></p></div>
-    <div class="art-end"><div class="try small"><div><h2>{u.tryT}</h2><p>{u.tryP}</p></div><a class="btn" href="/tools/m3u-checker/" hreflang="en">{u.tryB}</a></div></div>
+    <div class="art-end"><div class="try small"><div><h2>{u.tryT}</h2><p>{u.tryP}</p></div><a class="btn" href={`/${lang}/tools/m3u-checker/`}>{u.tryB}</a></div></div>
   </article>
-  <section class="wrap band"><div class="band-head"><h2>{u.next}</h2></div><PostList posts={others} lang={lang} /></section>
+  <section class="wrap band"><div class="band-head"><h2>{u.next}</h2></div><PostList posts={others.filter((p) => p.data.topic === d.topic).concat(others.filter((p) => p.data.topic !== d.topic)).slice(0, 3)} lang={lang} /></section>
 </Base>

@@ -63,8 +63,8 @@ const here = Astro.url.pathname;
       <nav id="nav" aria-label="Main"><ul>
         {en ? <Fragment><li><a href="/guides/" aria-current={here === '/guides/' ? 'page' : undefined}>All guides</a></li>
         {Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`} aria-current={here === `/topics/${id}/` ? 'page' : undefined}>{t.name}</a></li>)}</Fragment>
-        : SLUGS.map((s, i) => <li><a href={`${root}${s}/`} aria-current={here === `${root}${s}/` ? 'page' : undefined}>{u.short[i]}</a></li>)}
-        <li><a class="btn" href="/tools/m3u-checker/" hreflang="en">{u.checker}</a></li>
+        : SLUGS.slice(0, 5).map((s, i) => <li><a href={`${root}${s}/`} aria-current={here === `${root}${s}/` ? 'page' : undefined}>{u.short[i]}</a></li>)}
+        <li><a class="btn" href={`${root}tools/m3u-checker/`}>{u.checker}</a></li>
       </ul></nav>
       <LangMenu lang={lang} page={page} langs={langs} />
       <button class="mode" type="button" aria-label={u.mode}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
@@ -79,7 +79,7 @@ const here = Astro.url.pathname;
       <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/tools/m3u-checker/">M3U checker</a></li></ul></nav>
       <nav aria-label="Site"><h2>Site</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclosure/">Affiliate disclosure</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/copyright/">Copyright requests</a></li></ul></nav></Fragment> : <Fragment>
       <nav aria-label={u.guides}><h2>{u.guides}</h2><ul>{SLUGS.map((s, i) => <li><a href={`${root}${s}/`}>{u.short[i]}</a></li>)}</ul></nav>
-      <nav aria-label={u.site}><h2>{u.site}</h2><ul lang="en" dir="ltr"><li><a href="/guides/">All guides</a></li><li><a href="/tools/m3u-checker/">M3U checker</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav></Fragment>}
+      <nav aria-label={u.site}><h2>{u.site}</h2><ul lang="en" dir="ltr"><li><a href="/guides/">All guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav></Fragment>}
     </div>
   </footer>
   <script>

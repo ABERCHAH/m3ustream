@@ -136,7 +136,8 @@ a.pill:hover,button.pill:hover{background:var(--c);color:#10104A}
 .simple{max-width:46rem;padding-block:2.25rem 4.5rem}.simple h1{margin-bottom:1.35rem}
 .tool textarea{background:var(--card);width:100%;min-height:15rem;padding:1.1rem;border:2px solid var(--line);border-radius:14px;font:1rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--text);resize:vertical}.tool textarea:focus{border-color:var(--link);outline:0}
 .tool label{display:block;font-weight:700;margin-bottom:.5rem;color:var(--ink)}
-.tool .actions{margin:1rem 0 2rem;align-items:center}.tool .actions span{min-width:0;max-width:100%}.tool input[type=file]{font:inherit;font-size:1rem;width:100%;min-width:0}
+.actions:has(#file:focus-visible) .pick{outline:3px solid #E5383B;outline-offset:3px}
+.tool .actions{margin:1rem 0 2rem;align-items:center}.tool .actions span{min-width:0;max-width:100%}.tool .actions{position:relative}.tool label.pick{display:inline-flex;margin:0;font-weight:650}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0 0 1.5rem}.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem}.sum dt{color:var(--soft)}.sum dd{margin:0;font:760 2rem/1.2 var(--head);color:var(--ink)}
 .find{display:grid;justify-items:center;gap:1.1rem;margin-bottom:1.5rem}.find label{position:absolute;clip-path:inset(50%)}.find>div{width:min(34rem,100%)}
 .find input{min-height:56px;width:100%;padding:.5rem 1.25rem;border:2px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);color:var(--text);font:inherit}.find input:focus{border-color:var(--link);outline:0}
