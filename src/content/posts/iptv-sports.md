@@ -4,6 +4,7 @@ seoTitle: "IPTV for Sports: Legal Ways to Watch and Real Costs"
 description: "Compare legal ways to stream live sports in the US, from a free antenna to a full bundle, with the monthly math for NFL fans worked out."
 topic: tv-services
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 order: 22
 related: ['best-iptv-service', 'free-iptv', 'is-iptv-legal']
 ---
@@ -21,13 +22,16 @@ Write down the one team or league you would be upset to miss. Then find out whic
 <figure><img src="/images/diagrams/iptv-sports.svg" width="720" height="370" loading="lazy" decoding="async" alt="Bar chart of monthly cost for NFL fans: antenna plus ESPN and Prime 41 dollars, sports bundle plus Prime 74, five separate apps 83"><figcaption>Monthly cost, rounded. The antenna itself is a one-time purchase.</figcaption></figure>
 
 NFL games are spread across several networks. Here is what three legal routes cost each month.
+
 **Antenna plus two apps: about $41.** The antenna gets CBS, FOX, NBC and ABC where you have signal. Add ESPN Unlimited at $31.99 and Prime Video at $8.99 for Thursday nights.
 
 **Sports bundle plus Prime: about $74.** YouTube TV's Sports Plan is $64.99, plus $8.99 for Prime Video. No antenna and one main app.
 
 **Every app separately: about $83.** Fox One, Paramount+, Peacock, ESPN Unlimited and Prime Video, added together.
 
-A few games are also on Netflix. Prices come from [NerdWallet's NFL guide](https://www.nerdwallet.com/finance/learn/how-to-watch-football-without-cable) and an [October 2026 price check](https://showverdict.com/blog/cheapest-streaming-bundle-for-sports-fans), before tax. Check them again before you subscribe.
+A few games are also on Netflix. ESPN Unlimited [went up from $29.99 to $31.99 in September 2026](https://www.syracuse.com/tv/2026/08/espn-raises-prices-again-ahead-of-fall-sports-season-these-are-the-best-workarounds-to-save-money.html), so some guides still show the old price. The same report lists it with Disney+ and Hulu for $35.99, which is only $4 more.
+
+The other prices come from [NerdWallet's NFL guide](https://www.nerdwallet.com/finance/learn/how-to-watch-football-without-cable) and an [October 2026 price check](https://showverdict.com/blog/cheapest-streaming-bundle-for-sports-fans), before tax. Check them again before you subscribe.
 
 ## Try the antenna first
 

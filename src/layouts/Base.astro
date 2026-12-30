@@ -83,6 +83,10 @@ const here = Astro.url.pathname;
     </div>
   </footer>
   <script>
+    // Wide tables scroll sideways on phones; let keyboard users reach them.
+    const tables = document.querySelectorAll<HTMLElement>('.prose table');
+    const reach = () => tables.forEach((x) => x.scrollWidth > x.clientWidth + 1 ? (x.tabIndex = 0) : x.removeAttribute('tabindex'));
+    if (tables.length) { reach(); addEventListener('resize', reach); }
     const menu = document.querySelector('.menu')!;
     menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { menu.setAttribute('aria-expanded', 'false'); (menu as HTMLElement).focus(); } });

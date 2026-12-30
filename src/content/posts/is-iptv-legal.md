@@ -4,6 +4,7 @@ seoTitle: "Is IPTV Legal in the USA? 10-Point Provider Check"
 description: "IPTV is legal when the provider owns the rights. Use this 10-point check, three questions and simple price math before you pay for a service."
 topic: start-here
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 order: 10
 related: ['best-iptv-service', 'free-iptv', 'what-is-iptv']
 ---
@@ -16,7 +17,7 @@ This is general information, not legal advice.
 
 ## What US law says
 
-The Protecting Lawful Streaming Act of 2020 raised the penalties for running illegal streaming services for profit. The US Patent and Trademark Office says the Justice Department can bring [felony charges against providers, “as opposed to users”](https://prod-web-alb-tg.uspto.gov/ip-policy/enforcement-policy/protecting-lawful-streaming-act-2020), under that law.
+The Protecting Lawful Streaming Act of 2020 raised the penalties for running illegal streaming services for profit. The US Patent and Trademark Office says the Justice Department can bring [felony charges against providers, “as opposed to users”](https://www.uspto.gov/ip-policy/copyright-policy/noteworthy-copyright-legislations), under that law.
 
 That does not make pirate streams lawful to watch or free of risk. Copyright owners have other legal options, and rules differ outside the US. Reselling a service, even to friends, puts you much closer to the provider’s side of the line.
 

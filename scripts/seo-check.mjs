@@ -21,6 +21,8 @@ for (const f of pages) {
   for (const m of h.matchAll(/href="#([^"]+)"/g)) if (!h.includes(`id="${m[1]}"`)) bad(`broken anchor #${m[1]}`);
 }
 for (const f of pages) { const p = '/' + path.relative('dist', f).replace(/index\.html$/, ''); if (!linked.has(p) && p !== '/404.html') err.push(`${p}: no internal links point here`); }
+// Two paragraphs without a blank line between them run together on the page.
+for (const f of fs.readdirSync('src/content', { recursive: true }).map(String).filter((f) => f.endsWith('.md'))) { const L = fs.readFileSync('src/content/' + f, 'utf8').replace(/```[\s\S]*?```/g, '').split(/^---$/m).slice(2).join('---').split('\n'); L.forEach((l, i) => { const n = L[i + 1]; if (l.trim() && n?.trim() && !/^\s*([-|>#<]|\*\s|\d+\.)/.test(n)) err.push(`${f}: paragraphs run together at "${n.slice(0, 40)}"`); }); }
 // Language versions must point at each other, or search engines ignore them.
 const alt = {}; for (const f of pages) { const h = fs.readFileSync(f, 'utf8'); alt['/' + path.relative('dist', f).replace(/index\.html$/, '')] = [...h.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].filter((m) => m[1] !== 'x-default').map((m) => decodeURI(new URL(m[2]).pathname)); }
 for (const [p, list] of Object.entries(alt)) if (list.length) { if (!list.includes(p)) err.push(`${p}: language tags leave out the page itself`); for (const q of list) if (!alt[q]?.includes(p)) err.push(`${p}: language tag to ${q} is not returned`); }

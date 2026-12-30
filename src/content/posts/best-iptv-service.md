@@ -28,13 +28,13 @@ Search for “best IPTV” and you will mostly find sellers promising 20,000 cha
 | DIRECTV Entertainment | $94.99 | $1,140  | 90+      | Unlimited at home, 3 away |
 | Hulu + Live TV        | $99.99 | $1,200  | 100+     | 2                         |
 
-Monthly figures are [regular US prices from December 2026](https://applescoop.org/story/live-tv-streaming-services-compared-2026-youtube-tv-hulu-sling-fubo-directv-philo), before tax, extra fees and new-customer offers. Yearly totals are that price times 12, rounded.
+Monthly figures are [regular US prices from December 2026](https://applescoop.org/story/live-tv-streaming-services-compared-2026-youtube-tv-hulu-sling-fubo-directv-philo), before tax, extra fees and new-customer offers. Yearly totals are that price times 12, rounded. One trap in the table: DIRECTV's Entertainment plan does not include local channels, as explained below.
 
 ## Which one fits you?
 
 ### You want cable without the cable: YouTube TV
 
-Local channels, plenty of sports and unlimited recording make this the simplest swap. Its main plan [rose from $82.99 to $89.99 on December 3, 2026](https://www.cablepapa.com/blog/streaming-services-with-local-channels/), so older reviews quote the wrong price. There is a cheaper Entertainment plan at $54.99 if nobody at home watches sports.
+Local channels, plenty of sports and unlimited recording make this the simplest swap. Its main plan [rose from $82.99 to $89.99 on December 3, 2026](https://www.cablepapa.com/blog/streaming-services-with-local-channels/), so older reviews quote the wrong price. If you were already a member, the new price starts with your January 2027 bill. There is a cheaper Entertainment plan at $54.99 if nobody at home watches sports.
 
 ### You want the lowest bill: Philo
 
@@ -48,13 +48,15 @@ Orange leans toward ESPN and family channels. Blue leans toward news, with FOX a
 
 Start with our [real cost of watching sports](/iptv-sports/) if one league matters most. Fubo has a long channel list, but it lacks TNT, TBS, USA and CNN. Its regional sports fee can add up to $16.99 a month. That takes the real price to $105.98, or about $1,272 a year.
 
+There is good news too. The plan [includes Disney+, Hulu, ESPN Unlimited and Fox One](https://applescoop.org/story/live-tv-streaming-services-compared-2026-youtube-tv-hulu-sling-fubo-directv-philo). If you pay for any of those today, take that amount off before you compare.
+
 ### You already pay for Disney+: Hulu + Live TV
 
 It looks like the priciest pick, but it includes Disney+ and ESPN Select. Subtract what you now pay for those before you compare. Only two screens are included.
 
 ### You want lots of TVs running at home: DIRECTV
 
-Unlimited streams at home is the reason to choose it. Watch the regional sports fee on the larger packages.
+Unlimited streams at home is the reason to choose it. But check what you need first, because the $94.99 Entertainment plan leaves out local channels. To get them you need [the Choice plan at $99.99, which can add a fee of up to $23.99, or a $19.99 add-on](https://applescoop.org/story/live-tv-streaming-services-compared-2026-youtube-tv-hulu-sling-fubo-directv-philo). A home that wants locals should plan for about $115 to $124 a month.
 
 ## When each one is the wrong choice
 
@@ -67,7 +69,7 @@ Reviews rarely say this part, so here it is.
 | Sling Blue | ESPN is the reason you are paying |
 | Fubo | You need TNT, TBS, USA or CNN |
 | YouTube TV | You watch the same six channels and none are sports |
-| DIRECTV | You have one TV and watch alone |
+| DIRECTV | You have one TV, or you expect local channels at the $94.99 price |
 | Hulu + Live TV | Three or more people watch at the same time |
 
 ## Three cheaper ways to build it yourself
@@ -114,6 +116,6 @@ The companies above charge $25 to $100 because channel owners charge them. A sel
 
 **What is the cheapest legal IPTV service?** [Free ad-supported apps](/free-iptv/) cost nothing. Among fuller paid bundles, Philo Essential at $25 is the low end.
 
-**Which has local channels?** YouTube TV, Hulu + Live TV, Fubo and DIRECTV carry them in many areas. Always check your ZIP code.
+**Which has local channels?** YouTube TV, Hulu + Live TV and Fubo carry them in many areas. Sling Blue has some in certain cities. DIRECTV needs a larger plan or an add-on. Always check your ZIP code.
 
 **Can I cancel any time?** These are generally monthly plans, but read the terms at checkout, especially on promotional prices.

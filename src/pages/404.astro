@@ -1,6 +1,12 @@
 ---
-import Page from '../layouts/Page.astro';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import Icon from '../components/Icon.astro';
+import { getPosts } from '../lib';
+const posts = (await getPosts()).slice(0, 3);
 ---
-<Page title="Page Not Found" heading="No signal on this page" description="This page does not exist or has moved. Go to the home page to find the IPTV or M3U guide you were looking for." noindex>
-  <p>The address may be mistyped, or the page has moved. <a href="/">Go to the home page</a> to see every guide.</p>
-</Page>
+<Base title="Page Not Found" description="This page does not exist or has moved. Go to the home page to find the IPTV or M3U guide you were looking for." noindex>
+  <header class="page-head wrap"><h1>No signal on this page</h1><p class="lead">The address may be mistyped, or the page has moved. Search for it, or <a href="/">go to the home page</a>.</p>
+    <form class="search" action="/guides/" role="search"><label class="vh" for="s">Search guides</label><Icon name="search" /><input id="s" name="q" type="search" placeholder="Try Roku, buffering or EPG" autocomplete="off" /><button class="btn">Search</button></form></header>
+  <section class="wrap band"><div class="band-head"><h2>Popular guides</h2></div><PostList posts={posts} /></section>
+</Base>

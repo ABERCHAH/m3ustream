@@ -4,6 +4,7 @@ seoTitle: "Plex IPTV: Can You Add an M3U Playlist to Plex?"
 description: "Plex has no simple way to add an M3U playlist. See what its live TV really supports, how the tuner workaround works and when Jellyfin is easier."
 topic: players-playlists
 pubDate: 2026-12-28
+updatedDate: 2026-12-30
 order: 13
 related: ['m3u-iptv-playlist', 'iptv-epg', 'kodi-iptv']
 ---
@@ -25,6 +26,7 @@ If local channels are your goal, the tuner route is the cleanest. No playlist is
 <figure><img src="/images/diagrams/plex-iptv.svg" width="720" height="654" loading="lazy" decoding="async" alt="An M3U playlist passes through Threadfin or xTeVe, which acts as a tuner for the Plex server and app"><figcaption>The helper sits between your playlist and Plex.</figcaption></figure>
 
 Programs such as Threadfin or xTeVe sit between your playlist and Plex. They read the M3U, then announce themselves on your network as a TV tuner.
+
 Setting it up means:
 
 1. Install the helper on a computer that is always on.
