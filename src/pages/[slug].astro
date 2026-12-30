@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { render } from 'astro:content';
+import { SITE, TOPICS } from '../site.config.mjs';
+import { getPosts, minutes, fmt } from '../lib';
+export async function getStaticPaths() {
+  const all = await getPosts();
+  return all.map((post) => ({ params: { slug: post.id }, props: { post, siblings: all.filter((p) => p.data.topic === post.data.topic), related: post.data.related.map((r) => all.find((p) => p.id === r)).filter(Boolean) } }));
+}
+const { post, related, siblings } = Astro.props;
+const d = post.data;
+const topic = TOPICS[d.topic];
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const url = `${SITE.url}/${post.id}/`;
+const updated = d.updatedDate ?? d.pubDate;
+const author = SITE.author.type === 'Person' ? { '@type': 'Person', name: SITE.author.name, url: `${SITE.url}/about/` } : { '@id': `${SITE.url}/#organization` };
+const alt = `Illustration for the guide "${d.title}"`;
+const schema = [
+  { '@type': 'BlogPosting', '@id': `${url}#article`, headline: d.title, description: d.description, image: [`${SITE.url}/images/${post.id}.png`], datePublished: d.pubDate.toISOString(), dateModified: updated.toISOString(), author, publisher: { '@id': `${SITE.url}/#organization` }, mainEntityOfPage: url, articleSection: topic.name, inLanguage: SITE.lang },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: topic.name, item: `${SITE.url}/topics/${d.topic}/` },
+    { '@type': 'ListItem', position: 3, name: d.title, item: url } ] },
+];
+---
+<Base title={d.seoTitle} description={d.description} image={`/images/${post.id}.png`} imageAlt={alt} type="article" published={d.pubDate} modified={d.updatedDate} section={topic.name} schema={schema}>
+  <nav class="crumbs bar" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li><a href={`/topics/${d.topic}/`}>{topic.name}</a></li><li aria-current="page">{d.seoTitle}</li></ol></nav>
+  <article class="wrap art-grid" style={`--c:${topic.color}`}>
+    <div class="prose">
+      <header class="art-head">
+        <p class="meta"><a class="tag" href={`/topics/${d.topic}/`}>{topic.name}</a></p>
+        <h1>{d.title}</h1>
+        <p class="byline">By <a href="/about/" rel="author">{SITE.author.name}</a>. {d.updatedDate ? 'Updated' : 'Published'} <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time>. {minutes(post.body)} min read.</p>
+        <img class="feature" src={`/images/${post.id}.svg`} width="1200" height="630" alt={alt} fetchpriority="high" />
+      </header>
+      <Content />
+    </div>
+    <aside class="side" aria-label="Article tools">
+      <details class="toc" open><summary>In this guide</summary><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
+      <div class="promo"><h2>Playlist not working?</h2><p>Find broken lines and duplicate channels. Your file stays on your device.</p><a class="btn light" href="/tools/m3u-checker/">Check a playlist</a></div>
+      {siblings.length > 1 && <nav aria-label={`More in ${topic.name}`}><h2>{topic.name}</h2><ul>{siblings.map((p) => <li>{p.id === post.id ? <span aria-current="page">{p.data.seoTitle}</span> : <a href={`/${p.id}/`}>{p.data.seoTitle}</a>}</li>)}</ul></nav>}
+    </aside>
+  </article>
+  {related.length > 0 && <section class="wrap latest"><h2>Read next</h2><PostList posts={related} cols={3} /></section>}
+</Base>

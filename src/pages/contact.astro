@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Page title="Contact" heading={`Contact ${SITE.name}`} description={`Email ${SITE.name} to report a mistake, suggest an IPTV guide or ask about a partnership. Please never send passwords or playlist links.`}>
+  <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> to report a mistake, suggest a guide or ask about working together.</p>
+  <p><strong>Please do not send passwords or playlist links.</strong> They can give anyone access to your TV account, and we do not need them.</p>
+  <p>We cannot fix accounts for TV services. Your provider controls those. For login errors, start with <a href="/iptv-smarters-failed-to-authorize/">our login checks</a>.</p>
+</Page>

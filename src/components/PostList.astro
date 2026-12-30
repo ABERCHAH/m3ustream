@@ -1,0 +1,18 @@
+---
+import { TOPICS } from '../site.config.mjs';
+import { minutes } from '../lib';
+const { posts, level = 'h3', eager = 0, cols = 2 } = Astro.props;
+const H = level;
+---
+<ul class:list={["posts", cols === 3 && "three"]}>
+  {posts.map((p: any, i: number) => (
+    <li data-topic={p.data.topic}>
+      <a href={`/${p.id}/`} tabindex="-1" aria-hidden="true"><img src={`/images/${p.id}.svg`} width="1200" height="630" alt="" loading={i < eager ? 'eager' : 'lazy'} decoding="async" /></a>
+      <div>
+        <H><a href={`/${p.id}/`}>{p.data.title}</a></H>
+        <p>{p.data.description}</p>
+        <p class="meta"><span class="chip" style={`--c:${TOPICS[p.data.topic as keyof typeof TOPICS].color}`}>{TOPICS[p.data.topic as keyof typeof TOPICS].name}</span> {minutes(p.body)} min read</p>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config.mjs';
+const title = 'Free M3U Checker: Find Broken Playlist Lines';
+const description = 'Paste or open an M3U playlist to find broken lines, duplicate links and missing TV guide IDs. It runs in your browser and nothing is uploaded.';
+const url = `${SITE.url}/tools/m3u-checker/`;
+const schema = [{ '@type': 'WebApplication', name: 'M3U Checker', url, description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, publisher: { '@id': `${SITE.url}/#organization` } }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'M3U checker', item: url }] }];
+const sample = `#EXTM3U\n#EXTINF:-1 tvg-id="news.example" group-title="News",Example News\nhttps://example.com/live/news.m3u8\n#EXTINF:-1 group-title="News",No guide ID\nhttps://example.com/live/two.m3u8\n#EXTINF:-1 tvg-id="lost.example",Channel with no address\n#EXTINF:-1 tvg-id="copy.example",Duplicate\nhttps://example.com/live/news.m3u8`;
+---
+<Base title={title} description={description} schema={schema}>
+  <nav class="crumbs bar" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">M3U checker</li></ol></nav>
+  <div class="wrap simple prose tool">
+    <h1>Free M3U checker</h1>
+    <p>Paste a playlist or open the file. The checker finds broken lines, duplicates and missing TV guide IDs. Everything happens in your browser, so your playlist is never uploaded.</p>
+    <label for="src">Playlist text</label>
+    <textarea id="src" spellcheck="false" autocomplete="off" placeholder="#EXTM3U"></textarea>
+    <div class="actions"><button class="btn" id="run" type="button">Check playlist</button><button class="btn alt" id="demo" type="button" data-sample={sample}>Use an example</button><span><label class="vh" for="file">Open a playlist file</label><input id="file" type="file" accept=".m3u,.m3u8,.txt" /></span></div>
+    <div id="out" aria-live="polite"></div>
+    <noscript><p>The checker needs JavaScript turned on.</p></noscript>
+    <h2>What it checks</h2>
+    <ul>
+      <li>The file starts with <code>#EXTM3U</code> and is not a web page saved by mistake.</li>
+      <li>Every channel description has an address, and every address has a description.</li>
+      <li>No stream address appears twice.</li>
+      <li>Channels have a <code>tvg-id</code>, which players use to match the TV guide.</li>
+      <li>Links do not contain a username and password you could share by accident.</li>
+    </ul>
+    <h2>What it cannot tell you</h2>
+    <p>It does not play the streams, so it cannot say whether a channel is online. It also cannot tell whether a stream is licensed. To test one channel, copy its address into VLC. Our <a href="/m3u-iptv-playlist/">M3U playlist guide</a> shows how.</p>
+  </div>
+</Base>
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const src = $('src') as HTMLTextAreaElement, out = $('out'), file = $('file') as HTMLInputElement;
+  type Issue = { line: number; text: string };
+  function check(raw: string) {
+    const issues: Issue[] = [], add = (line: number, text: string) => issues.push({ line, text });
+    if (raw.charCodeAt(0) === 0xfeff) { add(1, 'Hidden byte order mark at the start. Save the file as UTF-8 without BOM.'); raw = raw.slice(1); }
+    const lines = raw.split(/\r\n|\n|\r/);
+    if (/^\s*<(!doctype|html)/i.test(raw)) return { issues: [{ line: 1, text: 'This is a web page, not a playlist. The link probably expired or needs a login.' }], channels: 0, groups: 0, noId: 0, clean: '' };
+    if (!/^#EXTM3U/.test(lines[0])) add(1, 'The first line should start with #EXTM3U.');
+    let info: { line: number; text: string; extra: string[] } | null = null, channels = 0, noId = 0, creds = 0; const groups = new Set<string>(), seen = new Map<string, number>();
+    const clean = [/^#EXTM3U/.test(lines[0]) ? lines[0] : '#EXTM3U'];
+    lines.forEach((l, i) => {
+      const n = i + 1, t = l.trim(); if (!t || (i === 0 && t.startsWith('#EXTM3U'))) return;
+      if (t.startsWith('#EXTINF')) { if (info) add(info.line, 'Channel description has no address after it.'); info = { line: n, text: t, extra: [] }; if (!/^#EXTINF:\s*-?\d/.test(t)) add(n, '#EXTINF should be followed by a colon and a number, such as #EXTINF:-1.'); if (!t.includes(',')) add(n, 'No comma before the channel name.'); return; }
+      if (t.startsWith('#')) { info?.extra.push(t); return; }
+      if (!/^[a-z][a-z\d+.-]*:\/\//i.test(t)) add(n, 'This line is not a full stream address.');
+      if (/[?&](username|password)=/i.test(t)) creds++;
+      channels++;
+      if (!info) add(n, 'Address has no #EXTINF line above it, so it will have no name.');
+      else { if (!/tvg-id="[^"]+"/.test(info.text)) noId++; const g = info.text.match(/group-title="([^"]+)"/); g?.[1].split(';').forEach((x) => groups.add(x.trim())); }
+      if (seen.has(t)) add(n, `Same address as line ${seen.get(t)}.`); else { seen.set(t, n); if (/^[a-z][a-z\d+.-]*:\/\//i.test(t)) clean.push(info ? info.text : `#EXTINF:-1,Channel ${channels}`, ...(info?.extra ?? []), t); }
+      info = null;
+    });
+    if (info) add((info as { line: number }).line, 'Channel description has no address after it.');
+    if (creds) add(0, `${creds} ${creds === 1 ? 'link contains' : 'links contain'} a username or password. Do not share this playlist.`);
+    issues.sort((a, b) => a.line - b.line);
+    return { issues, channels, groups: groups.size, noId, clean: clean.join('\n') + '\n' };
+  }
+  const el = (tag: string, text = '') => { const e = document.createElement(tag); e.textContent = text; return e; };
+  function show() {
+    out.replaceChildren();
+    if (!src.value.trim()) { out.append(el('p', 'Paste a playlist or open a file first.')); src.focus(); return; }
+    const r = check(src.value);
+    out.append(el('h2', r.issues.length ? `${r.issues.length} ${r.issues.length === 1 ? 'problem' : 'problems'} found` : 'No problems found'));
+    const dl = el('dl'); dl.className = 'sum';
+    for (const [k, v] of [['Channels', r.channels], ['Groups', r.groups], ['Without a guide ID', r.noId]]) { const d = el('div'); d.append(el('dt', String(k)), el('dd', String(v))); dl.append(d); }
+    out.append(dl);
+    if (r.issues.length) {
+      const tb = el('table'), h = el('thead'), hr = el('tr'), b = el('tbody'); for (const x of ['Line', 'Problem']) { const th = el('th', x); th.setAttribute('scope', 'col'); hr.append(th); } h.append(hr);
+      r.issues.slice(0, 200).forEach((i) => { const tr = el('tr'); tr.append(el('td', i.line ? String(i.line) : 'All'), el('td', i.text)); b.append(tr); }); tb.append(h, b); out.append(tb);
+      if (r.issues.length > 200) out.append(el('p', `Showing the first 200 of ${r.issues.length} problems.`));
+    }
+    if (r.channels) { const p = el('p'), btn = el('button', 'Download a cleaned copy') as HTMLButtonElement; btn.className = 'btn'; btn.type = 'button'; btn.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.clean], { type: 'audio/x-mpegurl' })); a.download = 'cleaned-playlist.m3u'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }; p.append(btn); out.append(p, el('p', 'The cleaned copy leaves out duplicates and entries without a usable address.')); }
+  }
+  $('run').addEventListener('click', show);
+  $('demo').addEventListener('click', (e) => { src.value = (e.currentTarget as HTMLElement).dataset.sample!; show(); });
+  file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) { src.value = await f.text(); show(); } });
+</script>

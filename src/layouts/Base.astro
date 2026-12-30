@@ -1,0 +1,82 @@
+---
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import bodyFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import headFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { SITE, TOPICS } from '../site.config.mjs';
+interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; published?: Date; modified?: Date; section?: string; noindex?: boolean; schema?: object[]; }
+const { title, description, image = '/images/default.png', imageAlt = `${SITE.name}: ${SITE.tagline}`, type = 'website', published, modified, section, noindex: hide = false, schema = [] } = Astro.props;
+const noindex = hide || SITE.temporary;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const img = new URL(image, Astro.site).href;
+const full = title.includes(SITE.name) || title.length > 45 ? title : `${title} | ${SITE.name}`;
+const org = { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/`, logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png`, width: 512, height: 512 } };
+const web = { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, inLanguage: SITE.lang, publisher: { '@id': org['@id'] } };
+const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, web, ...schema] }).replace(/</g, '\\u003c');
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={img} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  {published && <meta property="article:published_time" content={published.toISOString()} />}
+  {type === 'article' && <meta property="article:modified_time" content={(modified ?? published)!.toISOString()} />}
+  {section && <meta property="article:section" content={section} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>try{const m=localStorage.getItem('mode');if(m)document.documentElement.dataset.theme=m}catch{}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+  <meta name="theme-color" content="#12305C" />
+  <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" is:inline set:html={graph} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
+      <nav aria-label="Main"><ul>
+        <li><a href="/guides/" aria-current={here === '/guides/' ? 'page' : undefined}>All guides</a></li>
+        {Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`} aria-current={here === `/topics/${id}/` ? 'page' : undefined} style={`--c:${t.color}`}>{t.name}</a></li>)}
+        <li><a class="btn" href="/tools/m3u-checker/">M3U checker</a></li>
+      </ul></nav>
+      <button class="mode" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
+      <p>Guides to licensed services, free legal channels and playlists you own. We do not sell or link to unlicensed streams.</p></div>
+      <nav aria-label="Topics in footer"><h2>Read</h2><ul><li><a href="/guides/">All guides</a></li>{Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`}>{t.name}</a></li>)}<li><a href="/rss.xml">RSS feed</a></li></ul></nav>
+      <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/tools/m3u-checker/">M3U checker</a></li></ul></nav>
+      <nav aria-label="Site"><h2>Site</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclosure/">Affiliate disclosure</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/copyright/">Copyright requests</a></li></ul></nav>
+    </div>
+  </footer>
+  <script>
+    document.querySelector('.mode')?.addEventListener('click', () => {
+      const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      r.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('mode', r.dataset.theme); } catch {}
+    });
+  </script>
+</body>
+</html>

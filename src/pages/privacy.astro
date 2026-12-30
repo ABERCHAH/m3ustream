@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Page title="Privacy Policy" description={`What ${SITE.name} collects when you read the site or send an email, how long it is kept and how to ask for your information to be deleted.`}>
+  <p>This site does not set cookies, run analytics or show ads. If you switch between light and dark, your browser remembers the choice on your device. It is not sent to us. If that changes, this page will be updated first.</p>
+  <h2>What our host may record</h2>
+  <p>Like most websites, the company that hosts this site may keep short-term logs with your IP address, browser type and the page requested. Those logs help keep the site running and safe.</p>
+  <h2>If you email us</h2>
+  <p>We use your address and message only to reply. To have a message deleted, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <h2>Links to other sites</h2>
+  <p>Our guides link to other websites. Their own privacy policies apply once you leave.</p>
+</Page>

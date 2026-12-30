@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Page title="Copyright Requests" description={`How to report a copyright concern to ${SITE.name}, what to include in your message and what this site does and does not host.`}>
+  <p>{SITE.name} publishes written guides. It does not host video, sell playlists or provide TV channels.</p>
+  <p>If you believe something here infringes your rights, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with:</p>
+  <ul><li>the page address</li><li>the material you own and where the original appears</li><li>your name and contact details</li><li>a statement that you are the owner or act for the owner</li></ul>
+</Page>

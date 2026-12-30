@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Page title="About" heading={`About ${SITE.name}`} description={`${SITE.name} explains IPTV and M3U playlists in plain English, covering setup, fixes and legal services. See how guides are written and corrected.`}>
+  <p>{SITE.name} helps people get internet TV working. Our guides cover setup, faults and choosing a service, in language you can follow with a remote in one hand.</p>
+  <h2>Who runs this site</h2>
+  <p>{SITE.author.name} runs {SITE.name} and publishes the guides. Questions and corrections go to <a href="/contact/">the contact page</a>.</p>
+  <h2>How guides are written</h2>
+  <ul>
+    <li>Each guide answers one question, with the answer at the top.</li>
+    <li>Prices, laws and device rules link to where we found them.</li>
+    <li>We say when something is a rule of thumb or an opinion.</li>
+    <li>We do not claim to have tested something unless we did.</li>
+    <li>Drafts are prepared with help from AI tools and checked against the sources linked in each guide.</li>
+  </ul>
+  <h2>What we leave out</h2>
+  <p>We do not recommend, sell or link to services that stream channels without permission. If you are unsure about a provider, use our <a href="/is-iptv-legal/">10-point provider check</a>.</p>
+  <h2>Who we are not</h2>
+  <p>This is an independent guide site. We are not connected with any company that sells IPTV subscriptions under a similar name.</p>
+  <h2>Corrections</h2>
+  <p>Found a mistake or an old price? <a href="/contact/">Tell us</a> and we will check it.</p>
+</Page>
