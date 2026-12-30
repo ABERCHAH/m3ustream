@@ -31,7 +31,7 @@ Many live streams use a method called HLS, described in [a public internet stand
 
 ## IPTV, cable, antenna and Netflix compared
 
-| | IPTV service | Cable or satellite | Antenna | Netflix and similar |
+| Feature | IPTV service | Cable or satellite | Antenna | Netflix and similar |
 | --- | --- | --- | --- | --- |
 | How it arrives | Internet | Cable or dish | Over the air | Internet |
 | Live channels | Yes | Yes | Local ones | A few events |

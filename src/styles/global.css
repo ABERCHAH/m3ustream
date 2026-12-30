@@ -79,6 +79,7 @@ ul,ol{padding:0;margin:0}
 .prose li::marker{color:var(--soft);font-weight:600}
 .prose table{display:block;overflow-x:auto;border-collapse:collapse;margin:0 0 1.5em;font-size:1.0625rem;line-height:1.45;border-top:8px solid var(--c)}
 .prose th,.prose td{text-align:left;vertical-align:top;padding:.7rem .9rem .7rem 0;border-bottom:1px solid var(--line);min-width:7rem}
+@media(max-width:700px){.prose table{background:linear-gradient(90deg,var(--bg) 40%,transparent) 0 0/3rem 100% no-repeat local,linear-gradient(270deg,var(--bg) 40%,transparent) 100% 0/3rem 100% no-repeat local,linear-gradient(90deg,var(--line),transparent) 0 0/.9rem 100% no-repeat scroll,linear-gradient(270deg,var(--line),transparent) 100% 0/.9rem 100% no-repeat scroll}.prose th,.prose td{min-width:6rem;padding-right:.75rem}}
 .prose th{font-weight:700;color:var(--ink)}
 .prose code{font:.92em/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--ground);padding:.1em .3em;overflow-wrap:anywhere}
 .prose pre{background:var(--ground)!important;padding:1rem 1.15rem;margin:0 0 1.5em;overflow-x:auto}
