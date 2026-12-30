@@ -5,9 +5,9 @@ const host = globalThis.process?.env?.VERCEL_PROJECT_PRODUCTION_URL;
 const temporary = !!host && host.endsWith('.vercel.app');
 export const SITE = {
   temporary,
-  name: 'M3U Stream',
-  domain: 'm3ustream.co',
-  url: host ? `https://${host}` : 'https://m3ustream.co',
+  name: 'M3U Link List',
+  domain: 'm3ulinklist.com',
+  url: host ? `https://${host}` : 'https://m3ulinklist.com',
   tagline: 'Plain-English help for IPTV and M3U playlists',
   description: 'Clear guides to IPTV and M3U playlists: set up your player, fix errors, compare legal TV services and find free channels you can trust.',
   email: 'm3ustream47@gmail.com',

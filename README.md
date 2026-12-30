@@ -1,4 +1,4 @@
-# M3U Stream
+# M3U Link List
 
 Astro blog about IPTV and M3U playlists. Needs Node 22.12 or newer.
 
