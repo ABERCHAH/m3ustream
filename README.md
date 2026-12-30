@@ -11,7 +11,7 @@ Edit `src/site.config.mjs`: name, domain, email, author and topics. Page details
 
 ## Add an article
 Add a Markdown file to `src/content/posts/`. The file name becomes the web address. Copy the top block from an existing post.
-`art` picks the picture: tv, lock, compare, antenna, encoder, playlist, stick, remote, player, shield, rack, server, guide, buffer, laptop, phone, swap, ball, book.
+Each article has its own picture: a scene in `scripts/art.mjs` with the same name as the article. Without one, it gets the default TV scene. The short name for the home page TV guide is in `SHORT` in `src/site.config.mjs`.
 To add a diagram, describe it in `scripts/diagrams.json` and copy the <figure> line from another post.
 Set `updatedDate` only when the content really changes.
 

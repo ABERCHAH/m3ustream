@@ -10,7 +10,6 @@ const posts = defineCollection({
     topic: z.enum(['start-here', 'tv-services', 'devices', 'players-playlists', 'fixes']),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    art: z.string().default('tv'),
     order: z.number().default(99),
     related: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

@@ -4,7 +4,6 @@ seoTitle: "IPTV Buffering: Four Tests to Find and Fix the Cause"
 description: "Stop guessing at IPTV buffering. Four quick tests show if the problem is the channel, your Wi-Fi, your device or your provider, then what to fix."
 topic: fixes
 pubDate: 2026-12-28
-art: buffer
 order: 15
 related: ['iptv-firestick', 'iptv-smarters-failed-to-authorize', 'best-iptv-service']
 ---
@@ -15,7 +14,7 @@ Do the tests before you change any settings. Otherwise you may "fix" something t
 
 ## The four tests
 
-<figure><img src="/images/diagrams/iptv-buffering.svg" width="720" height="771" loading="lazy" decoding="async" alt="Decision chart for buffering: one channel means the stream, Netflix fine means the TV service, smooth on a phone means the device, smooth on mobile data means home internet"><figcaption>The first yes points to the cause.</figcaption></figure>
+<figure><img src="/images/diagrams/iptv-buffering.svg" width="720" height="737" loading="lazy" decoding="async" alt="Decision chart for buffering: one channel means the stream, Netflix fine means the TV service, smooth on a phone means the device, smooth on mobile data means home internet"><figcaption>The first yes points to the cause.</figcaption></figure>
 
 **Test 1: play a second channel.** If only one buffers, that stream is weak. Nothing at home will cure it.
 

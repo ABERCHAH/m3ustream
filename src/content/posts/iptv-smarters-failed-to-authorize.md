@@ -5,7 +5,6 @@ description: "IPTV Smarters says \"failed to authorize\"? Use this quick browser
 topic: fixes
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: lock
 order: 2
 related: ['best-iptv-player', 'm3u-iptv-playlist', 'is-iptv-legal']
 ---

@@ -5,7 +5,6 @@ description: "Set up IPTV on Apple TV, iPhone or iPad. Judge a player app in fiv
 topic: devices
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: phone
 order: 19
 related: ['best-iptv-player', 'm3u-iptv-playlist', 'iptv-samsung-lg-tv']
 ---

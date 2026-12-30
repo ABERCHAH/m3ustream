@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import Icon from '../components/Icon.astro';
 import { render } from 'astro:content';
 import { SITE, TOPICS } from '../site.config.mjs';
 import { getPosts, minutes, fmt } from '../lib';
@@ -26,22 +27,31 @@ const schema = [
 ];
 ---
 <Base title={d.seoTitle} description={d.description} image={`/images/${post.id}.png`} imageAlt={alt} type="article" published={d.pubDate} modified={d.updatedDate} section={topic.name} schema={schema}>
-  <nav class="crumbs bar" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li><a href={`/topics/${d.topic}/`}>{topic.name}</a></li><li aria-current="page">{d.seoTitle}</li></ol></nav>
-  <article class="wrap art-grid" style={`--c:${topic.color}`}>
-    <div class="prose">
-      <header class="art-head">
-        <p class="meta"><a class="tag" href={`/topics/${d.topic}/`}>{topic.name}</a></p>
-        <h1>{d.title}</h1>
-        <p class="byline">By <a href="/about/" rel="author">{SITE.author.name}</a>. {d.updatedDate ? 'Updated' : 'Published'} <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time>. {minutes(post.body)} min read.</p>
-        <img class="feature" src={`/images/${post.id}.svg`} width="1200" height="630" alt={alt} fetchpriority="high" />
-      </header>
-      <Content />
-    </div>
-    <aside class="side" aria-label="Article tools">
+  <article class="wrap art" style={`--c:${topic.color}`}>
+    <header class="art-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href={`/topics/${d.topic}/`}>{topic.name}</a></li><li aria-current="page">{d.seoTitle}</li></ol></nav>
+      <h1>{d.title}</h1>
+      <p class="meta"><a class="pill" href={`/topics/${d.topic}/`}>{topic.name}</a><span class="with-icon"><Icon name="user" /><span>By <a href="/about/" rel="author">{SITE.author.name}</a></span></span><span class="with-icon"><Icon name="date" /><span>{d.updatedDate ? 'Updated' : 'Published'} <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time></span></span><span class="with-icon"><Icon name="clock" />{minutes(post.body)} min read</span></p>
+      <img class="feature" src={`/images/covers/${post.id}.svg`} width="800" height="450" alt={alt} fetchpriority="high" />
+    </header>
+    <aside class="side" aria-label="Contents">
       <details class="toc" open><summary>In this guide</summary><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
-      <div class="promo"><h2>Playlist not working?</h2><p>Find broken lines and duplicate channels. Your file stays on your device.</p><a class="btn light" href="/tools/m3u-checker/">Check a playlist</a></div>
-      {siblings.length > 1 && <nav aria-label={`More in ${topic.name}`}><h2>{topic.name}</h2><ul>{siblings.map((p) => <li>{p.id === post.id ? <span aria-current="page">{p.data.seoTitle}</span> : <a href={`/${p.id}/`}>{p.data.seoTitle}</a>}</li>)}</ul></nav>}
     </aside>
+    <div class="prose"><Content /></div>
+    <div class="art-end">
+      <div class="try small"><div><h2>Is your playlist the problem?</h2><p>Find broken lines and duplicate channels in seconds. Your file stays on your device.</p></div><a class="btn" href="/tools/m3u-checker/">Check a playlist</a></div>
+      {siblings.length > 1 && <nav class="sib" aria-label={`More in ${topic.name}`}><h2>More in {topic.name.toLowerCase()}</h2><ul>{siblings.filter((p) => p.id !== post.id).map((p) => <li><a href={`/${p.id}/`}>{p.data.seoTitle}</a></li>)}</ul></nav>}
+    </div>
   </article>
-  {related.length > 0 && <section class="wrap latest"><h2>Read next</h2><PostList posts={related} cols={3} /></section>}
+  {related.length > 0 && <section class="wrap band"><div class="band-head"><h2>Read next</h2></div><PostList posts={related} /></section>}
 </Base>
+<script>
+  // Contents list: closed on small screens, and marks the section you are reading.
+  const box = document.querySelector<HTMLDetailsElement>('.toc');
+  if (box) {
+    if (matchMedia('(max-width: 75rem)').matches) box.open = false;
+    const links = [...box.querySelectorAll('a')], heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+    const mark = () => { let n = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) n = i; }); links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
+    new IntersectionObserver(mark, { rootMargin: '-150px 0px 0px 0px', threshold: [0, 1] }).observe(heads[0]); addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
+  }
+</script>

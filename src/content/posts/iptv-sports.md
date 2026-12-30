@@ -4,7 +4,6 @@ seoTitle: "IPTV for Sports: Legal Ways to Watch and Real Costs"
 description: "Compare legal ways to stream live sports in the US, from a free antenna to a full bundle, with the monthly math for NFL fans worked out."
 topic: tv-services
 pubDate: 2026-12-28
-art: ball
 order: 22
 related: ['best-iptv-service', 'free-iptv', 'is-iptv-legal']
 ---

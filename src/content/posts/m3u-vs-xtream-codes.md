@@ -5,7 +5,6 @@ description: "M3U is one link. Xtream Codes is a server, username and password. 
 topic: players-playlists
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: swap
 order: 20
 related: ['m3u-iptv-playlist', 'iptv-smarters-failed-to-authorize', 'iptv-epg']
 ---

@@ -4,7 +4,6 @@ seoTitle: "Plex IPTV: Can You Add an M3U Playlist to Plex?"
 description: "Plex has no simple way to add an M3U playlist. See what its live TV really supports, how the tuner workaround works and when Jellyfin is easier."
 topic: players-playlists
 pubDate: 2026-12-28
-art: server
 order: 13
 related: ['m3u-iptv-playlist', 'iptv-epg', 'kodi-iptv']
 ---

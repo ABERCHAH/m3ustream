@@ -5,7 +5,6 @@ description: "Look up IPTV terms such as M3U, EPG, Xtream Codes, bitrate and mul
 topic: start-here
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: book
 order: 23
 related: ['what-is-iptv', 'm3u-iptv-playlist', 'm3u-vs-xtream-codes']
 ---

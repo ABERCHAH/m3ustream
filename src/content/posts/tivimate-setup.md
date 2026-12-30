@@ -5,7 +5,6 @@ description: "Set up TiviMate on Android TV or Google TV. Add your playlist and 
 topic: players-playlists
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: guide
 order: 21
 related: ['best-iptv-player', 'm3u-vs-xtream-codes', 'iptv-firestick']
 ---

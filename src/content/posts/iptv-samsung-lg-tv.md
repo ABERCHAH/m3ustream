@@ -5,7 +5,6 @@ description: "Watch IPTV on a Samsung or LG smart TV with a store app or a strea
 topic: devices
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: tv
 order: 18
 related: ['best-iptv-player', 'iptv-on-apple-tv', 'iptv-epg']
 ---
@@ -16,7 +15,7 @@ You cannot install Android apps on these TVs. Samsung uses Tizen and LG uses web
 
 ## Pick your route
 
-<figure><img src="/images/diagrams/iptv-samsung-lg-tv.svg" width="720" height="454" loading="lazy" decoding="async" alt="Route for Samsung and LG TVs: the service's own app, a TV player app for occasional playlists, or a streaming stick for daily use"><figcaption>The right route depends on what you watch.</figcaption></figure>
+<figure><img src="/images/diagrams/iptv-samsung-lg-tv.svg" width="720" height="421" loading="lazy" decoding="async" alt="Route for Samsung and LG TVs: the service's own app, a TV player app for occasional playlists, or a streaming stick for daily use"><figcaption>The right route depends on what you watch.</figcaption></figure>
 
 ## Route 1: a TV service's own app
 

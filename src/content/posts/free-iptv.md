@@ -4,7 +4,6 @@ seoTitle: "Free IPTV: Legal Services Worth Using (and What to Skip)"
 description: "Watch hundreds of live channels free and legally. See the best free IPTV services, a simple setup for tonight and the \"free\" offers to avoid."
 topic: tv-services
 pubDate: 2026-12-28
-art: antenna
 order: 4
 related: ['what-is-iptv', 'm3u-iptv-playlist', 'best-iptv-service']
 ---

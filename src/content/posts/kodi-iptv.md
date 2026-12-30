@@ -4,7 +4,6 @@ seoTitle: "Kodi IPTV Setup: Add an M3U Playlist and Guide"
 description: "Set up IPTV in Kodi with the official IPTV Simple Client. Add your M3U playlist and TV guide, choose the right settings and fix empty channel lists."
 topic: players-playlists
 pubDate: 2026-12-28
-art: player
 order: 16
 related: ['iptv-epg', 'm3u-iptv-playlist', 'plex-iptv']
 ---

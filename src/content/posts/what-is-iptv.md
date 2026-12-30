@@ -5,7 +5,6 @@ description: "IPTV is TV sent over the internet. Learn how it works, what speed 
 topic: start-here
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: tv
 order: 1
 related: ['free-iptv', 'best-iptv-service', 'is-iptv-legal']
 ---

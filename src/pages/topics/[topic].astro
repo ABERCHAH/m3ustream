@@ -11,8 +11,6 @@ const { id, t, posts } = Astro.props;
 const schema = [{ '@type': 'CollectionPage', name: t.title, description: t.description, url: `${SITE.url}/topics/${id}/` }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: t.name, item: `${SITE.url}/topics/${id}/` }] }];
 ---
 <Base title={t.title} description={t.description} schema={schema}>
-  <nav class="crumbs bar" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">{t.name}</li></ol></nav>
-  <header class="page-head" style={`--c:${t.color}`}><div class="wrap">
-    <h1>{t.title}</h1><p class="lead">{t.intro}</p></div></header>
-  <section class="wrap latest"><h2 class="vh">Guides</h2><PostList posts={posts} eager={2} /></section>
+  <header class="page-head wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">{t.name}</li></ol></nav><h1>{t.title}</h1><p class="lead">{t.intro}</p></header>
+  <section class="wrap band"><h2 class="vh">Guides</h2><PostList posts={posts} eager={3} /></section>
 </Base>

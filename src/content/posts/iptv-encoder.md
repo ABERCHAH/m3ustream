@@ -5,7 +5,6 @@ description: "What an IPTV encoder does, who needs one and how to choose. Compar
 topic: devices
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: encoder
 order: 5
 related: ['what-is-iptv', 'm3u-iptv-playlist']
 ---

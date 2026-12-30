@@ -5,7 +5,6 @@ description: "Compare IPTV players for Windows by the login you have and how you
 topic: players-playlists
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: laptop
 order: 17
 related: ['best-iptv-player', 'kodi-iptv', 'm3u-iptv-playlist']
 ---
@@ -16,7 +15,7 @@ Your login type matters more than any top-ten list, so start there.
 
 ## Choose by what you have
 
-<figure><img src="/images/diagrams/iptv-player-windows.svg" width="720" height="508" loading="lazy" decoding="async" alt="Windows IPTV player by need: VLC for testing, Kodi for a playlist and guide, a login app or converted link for a username, Jellyfin for several devices"><figcaption>Match the app to your login.</figcaption></figure>
+<figure><img src="/images/diagrams/iptv-player-windows.svg" width="720" height="475" loading="lazy" decoding="async" alt="Windows IPTV player by need: VLC for testing, Kodi for a playlist and guide, a login app or converted link for a username, Jellyfin for several devices"><figcaption>Match the app to your login.</figcaption></figure>
 
 | Player | Price | Playlist link | Username login | TV guide |
 | --- | --- | --- | --- | --- |

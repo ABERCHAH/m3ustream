@@ -4,7 +4,6 @@ seoTitle: "M3U IPTV Playlists: How to Add, Check and Fix One"
 description: "Learn to add an M3U IPTV playlist to VLC, Kodi or TiviMate, read what is inside it, and find a dead link or missing TV guide in four checks."
 topic: players-playlists
 pubDate: 2026-12-28
-art: playlist
 order: 6
 related: ['best-iptv-player', 'iptv-smarters-failed-to-authorize', 'free-iptv']
 ---
@@ -43,7 +42,7 @@ Every channel is a pair of lines. The first describes it and the second is its a
 
 ## Four checks that find most faults
 
-<figure><img src="/images/diagrams/m3u-iptv-playlist.svg" width="720" height="806" loading="lazy" decoding="async" alt="Decision chart for a broken M3U playlist: test the link in a browser, read the first line, test one channel, then test the rest"><figcaption>The first yes names the fault.</figcaption></figure>
+<figure><img src="/images/diagrams/m3u-iptv-playlist.svg" width="720" height="771" loading="lazy" decoding="async" alt="Decision chart for a broken M3U playlist: test the link in a browser, read the first line, test one channel, then test the rest"><figcaption>The first yes names the fault.</figcaption></figure>
 
 1. **Open the playlist link in a browser.** A download or a page of text is good. An error page means the link is dead, expired or mistyped.
 2. **Look at the first line.** If it is `<html>` instead of `#EXTM3U`, the server sent a web page, not a playlist.

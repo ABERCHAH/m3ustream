@@ -9,20 +9,20 @@ const description = 'Browse every M3U Stream guide. Search by device, player or 
 const schema = [{ '@type': 'CollectionPage', name: title, description, url, mainEntity: { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${p.id}/`, name: p.data.title })) } }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'All guides', item: url }] }];
 ---
 <Base title={title} description={description} schema={schema}>
-  <nav class="crumbs bar" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">All guides</li></ol></nav>
-  <header class="page-head"><div class="wrap"><h1>All guides</h1><p class="lead">{posts.length} guides on setup, fixes, devices and costs. Type a device or a problem to narrow the list.</p></div></header>
-  <section class="wrap latest" aria-label="Guides">
+  <header class="page-head wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">All guides</li></ol></nav><h1>All guides</h1><p class="lead">{posts.length} guides on setup, fixes, devices and costs. Type a device or a problem to narrow the list.</p></header>
+  <section class="wrap band" aria-label="Guides">
     <div class="find"><div><label for="q">Search guides</label><input id="q" type="search" placeholder="Roku, buffering, EPG" autocomplete="off" /></div>
-      <fieldset><legend class="vh">Filter by topic</legend><button class="tag" type="button" data-t="" aria-pressed="true" style="--c:var(--ink)">All</button>{Object.entries(TOPICS).map(([id, t]) => <button class="tag" type="button" data-t={id} aria-pressed="false" style={`--c:${t.color}`}>{t.name}</button>)}</fieldset></div>
+      <fieldset><legend class="vh">Filter by topic</legend><button class="pill" type="button" data-t="" aria-pressed="true" style="--c:#8F96F5">All</button>{Object.entries(TOPICS).map(([id, t]) => <button class="pill" type="button" data-t={id} aria-pressed="false" style={`--c:${t.color}`}>{t.name}</button>)}</fieldset></div>
     <p id="count" class="meta" role="status"></p>
     <h2 class="vh">Guides</h2>
-    <PostList posts={posts} cols={3} eager={3} />
+    <PostList posts={posts} eager={3} />
   </section>
 </Base>
 <script>
-  const q = document.getElementById('q') as HTMLInputElement, count = document.getElementById('count')!, items = [...q.closest('section')!.querySelectorAll<HTMLElement>('.posts li')], btns = [...q.closest('section')!.querySelectorAll<HTMLButtonElement>('.find button')];
+  const q = document.getElementById('q') as HTMLInputElement, count = document.getElementById('count')!, items = [...q.closest('section')!.querySelectorAll<HTMLElement>('.cards li')], btns = [...q.closest('section')!.querySelectorAll<HTMLButtonElement>('.find button')];
   let topic = '';
   const run = () => { const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; items.forEach((li) => { const t = li.textContent!.toLowerCase(), ok = (!topic || li.dataset.topic === topic) && words.every((w) => t.includes(w)); li.hidden = !ok; if (ok) n++; }); count.textContent = !words.length && !topic ? '' : n ? `${n} ${n === 1 ? 'guide' : 'guides'} found` : 'No guides match. Try a shorter word, such as "TV" or "login".'; };
+  q.value = new URLSearchParams(location.search).get('q') ?? ''; if (q.value) run();
   q.addEventListener('input', run);
   btns.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.t!; btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); run(); }));
 </script>

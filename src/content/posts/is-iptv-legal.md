@@ -4,7 +4,6 @@ seoTitle: "Is IPTV Legal in the USA? 10-Point Provider Check"
 description: "IPTV is legal when the provider owns the rights. Use this 10-point check, three questions and simple price math before you pay for a service."
 topic: start-here
 pubDate: 2026-12-28
-art: shield
 order: 10
 related: ['best-iptv-service', 'free-iptv', 'what-is-iptv']
 ---

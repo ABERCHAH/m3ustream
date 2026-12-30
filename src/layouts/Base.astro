@@ -38,12 +38,12 @@ const here = Astro.url.pathname;
   {type === 'article' && <meta property="article:modified_time" content={(modified ?? published)!.toISOString()} />}
   {section && <meta property="article:section" content={section} />}
   <meta name="twitter:card" content="summary_large_image" />
-  <script is:inline>try{const m=localStorage.getItem('mode');if(m)document.documentElement.dataset.theme=m}catch{}</script>
+  <script is:inline>try{const m=localStorage.getItem('mode');if(m)document.documentElement.dataset.theme=m}catch{}document.documentElement.classList.add('js')</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
-  <meta name="theme-color" content="#12305C" />
+  <meta name="theme-color" content="#1A1AD6" />
   <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
   <script type="application/ld+json" is:inline set:html={graph} />
@@ -53,7 +53,8 @@ const here = Astro.url.pathname;
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
-      <nav aria-label="Main"><ul>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="vh">Menu</span></button>
+      <nav id="nav" aria-label="Main"><ul>
         <li><a href="/guides/" aria-current={here === '/guides/' ? 'page' : undefined}>All guides</a></li>
         {Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`} aria-current={here === `/topics/${id}/` ? 'page' : undefined} style={`--c:${t.color}`}>{t.name}</a></li>)}
         <li><a class="btn" href="/tools/m3u-checker/">M3U checker</a></li>
@@ -62,7 +63,7 @@ const here = Astro.url.pathname;
     </div>
   </header>
   <main id="main"><slot /></main>
-  <footer class="foot">
+  <footer class="foot"><div class="testcard" aria-hidden="true"></div>
     <div class="wrap foot-in">
       <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
       <p>Guides to licensed services, free legal channels and playlists you own. We do not sell or link to unlicensed streams.</p></div>
@@ -72,6 +73,9 @@ const here = Astro.url.pathname;
     </div>
   </footer>
   <script>
+    const menu = document.querySelector('.menu')!;
+    menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { menu.setAttribute('aria-expanded', 'false'); (menu as HTMLElement).focus(); } });
     document.querySelector('.mode')?.addEventListener('click', () => {
       const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       r.dataset.theme = dark ? 'light' : 'dark';

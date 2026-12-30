@@ -8,7 +8,7 @@ const schema = [{ '@type': 'WebApplication', name: 'M3U Checker', url, descripti
 const sample = `#EXTM3U\n#EXTINF:-1 tvg-id="news.example" group-title="News",Example News\nhttps://example.com/live/news.m3u8\n#EXTINF:-1 group-title="News",No guide ID\nhttps://example.com/live/two.m3u8\n#EXTINF:-1 tvg-id="lost.example",Channel with no address\n#EXTINF:-1 tvg-id="copy.example",Duplicate\nhttps://example.com/live/news.m3u8`;
 ---
 <Base title={title} description={description} schema={schema}>
-  <nav class="crumbs bar" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">M3U checker</li></ol></nav>
+  <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">M3U checker</li></ol></nav>
   <div class="wrap simple prose tool">
     <h1>Free M3U checker</h1>
     <p>Paste a playlist or open the file. The checker finds broken lines, duplicates and missing TV guide IDs. Everything happens in your browser, so your playlist is never uploaded.</p>

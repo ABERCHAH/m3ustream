@@ -5,7 +5,6 @@ description: "Find the best IPTV player for Android TV, PC, Apple TV, Samsung, F
 topic: players-playlists
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: player
 order: 9
 related: ['m3u-iptv-playlist', 'iptv-firestick', 'iptv-on-roku']
 ---
@@ -28,7 +27,7 @@ This is a comparison of what each player is designed to do, not a lab test.
 
 ## Which player should you choose?
 
-<figure><img src="/images/diagrams/best-iptv-player.svg" width="720" height="758" loading="lazy" decoding="async" alt="Which IPTV player to use by device: TiviMate for Android TV, VLC or Kodi for computers, Jellyfin for every screen, and checks for Apple, Samsung, LG, Roku and Fire TV"><figcaption>Start with your screen.</figcaption></figure>
+<figure><img src="/images/diagrams/best-iptv-player.svg" width="720" height="723" loading="lazy" decoding="async" alt="Which IPTV player to use by device: TiviMate for Android TV, VLC or Kodi for computers, Jellyfin for every screen, and checks for Apple, Samsung, LG, Roku and Fire TV"><figcaption>Start with your screen.</figcaption></figure>
 
 ### Android TV or Google TV: TiviMate
 

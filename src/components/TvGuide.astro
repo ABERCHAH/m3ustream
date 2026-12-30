@@ -1,0 +1,39 @@
+---
+// All guides as a TV schedule: one channel per topic, and each block is as wide as its reading time.
+import { SHORT, TOPICS } from '../site.config.mjs';
+import { minutes } from '../lib';
+const { posts } = Astro.props;
+const rows = Object.entries(TOPICS).map(([id, t]) => ({ id, t, items: posts.filter((p: any) => p.data.topic === id).map((p: any) => ({ p, m: minutes(p.body) })) }));
+const max = Math.max(...rows.map((r) => r.items.reduce((s: number, x: any) => s + x.m, 0)));
+const ticks = Array.from({ length: Math.ceil(max / 5) }, (_, i) => i * 5);
+---
+<div class="epg" style={`--max:${max}`}>
+  <div class="epg-scroll" tabindex="0" role="group" aria-label="Guides by topic, scrolls sideways">
+    <div class="epg-in">
+      <div class="epg-row epg-time" aria-hidden="true"><span class="epg-ch">Reading time</span><span class="epg-track">{ticks.map((m) => <span style={`--m:${Math.min(5, max - m)}`}>{m} min</span>)}</span></div>
+      {rows.map(({ id, t, items }) => (
+        <div class="epg-row" style={`--c:${t.color}`}>
+          <a class="epg-ch" href={`/topics/${id}/`}>{t.name}</a>
+          <ul class="epg-track">{items.map(({ p, m }: any) => <li style={`--m:${m}`}><a href={`/${p.id}/`} data-title={p.data.title} data-text={p.data.description}>{SHORT[p.id as keyof typeof SHORT] ?? p.data.title}<span>{m} min</span></a></li>)}</ul>
+        </div>))}
+    </div>
+  </div>
+  <p class="epg-info" aria-hidden="true"><strong>{posts[0].data.title}</strong><span>{posts[0].data.description}</span></p>
+</div>
+<script>
+  const g = document.querySelector<HTMLElement>('.epg');
+  if (g) {
+    const [b, s] = [...g.querySelector('.epg-info')!.children];
+    const links = [...g.querySelectorAll<HTMLElement>('li a')];
+    const show = (e: Event) => { const a = (e.target as HTMLElement).closest<HTMLElement>('li a'); if (a) { b.textContent = a.dataset.title!; s.textContent = a.dataset.text!; } };
+    g.addEventListener('pointerover', show); g.addEventListener('focusin', show);
+    // Arrow keys move around the grid, like a TV remote.
+    g.addEventListener('keydown', (e) => {
+      const a = document.activeElement as HTMLElement; if (!links.includes(a)) return;
+      const r = a.getBoundingClientRect(), x = r.left + 8;
+      const pick = (up: boolean) => links.filter((l) => { const t = l.getBoundingClientRect().top; return up ? t < r.top - 4 : t > r.top + 4; }).sort((p, q) => { const P = p.getBoundingClientRect(), Q = q.getBoundingClientRect(); return Math.abs(P.top - r.top) - Math.abs(Q.top - r.top) || Number(!(P.left <= x && P.right > x)) - Number(!(Q.left <= x && Q.right > x)) || Math.abs(P.left - x) - Math.abs(Q.left - x); })[0];
+      const to = { ArrowRight: links[links.indexOf(a) + 1], ArrowLeft: links[links.indexOf(a) - 1], ArrowUp: pick(true), ArrowDown: pick(false) }[e.key];
+      if (to) { e.preventDefault(); to.focus(); }
+    });
+  }
+</script>

@@ -4,7 +4,6 @@ seoTitle: "IPTV on Firestick: Check Your Model, Then Set It Up"
 description: "Newer Fire TV Sticks only allow Appstore apps. Check your model, choose the right IPTV setup and fix buffering with this plain-English guide."
 topic: devices
 pubDate: 2026-12-28
-art: stick
 order: 7
 related: ['best-iptv-service', 'best-iptv-player', 'free-iptv']
 ---

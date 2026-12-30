@@ -1,36 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import TvGuide from '../components/TvGuide.astro';
+import Icon from '../components/Icon.astro';
 import { SITE, TOPICS } from '../site.config.mjs';
-import { getPosts, minutes, fmt } from '../lib';
+import { getPosts } from '../lib';
 const posts = await getPosts();
-const [lead, ...rest] = posts;
-const latest = rest.slice(0, 6), more = rest.slice(6, 15);
-const T = (p: any) => TOPICS[p.data.topic as keyof typeof TOPICS];
 ---
 <Base title={`${SITE.name}: IPTV and M3U Playlist Help`} description={SITE.description}>
-  <section class="wrap hero">
-    <h1>IPTV and M3U playlists, explained clearly</h1>
-    <p class="lead">Set up a player, fix a login, find legal channels and see what services really cost. Nothing here sells streams.</p>
-    <p class="actions"><a class="btn" href="/topics/start-here/">Start with the basics</a><a class="btn alt" href="/tools/m3u-checker/">Check a playlist</a></p>
-  </section>
-  {lead && <section class="wrap" aria-labelledby="lead"><div class="rule"><h2 id="lead">Lead story</h2>
-    <article class="leadstory">
-      <div><a class="tag" style={`--c:${T(lead).color}`} href={`/topics/${lead.data.topic}/`}>{T(lead).name}</a>
-        <h3><a href={`/${lead.id}/`}>{lead.data.title}</a></h3><p>{lead.data.description}</p>
-        <p class="meta"><time datetime={lead.data.pubDate.toISOString().slice(0, 10)}>{fmt(lead.data.pubDate)}</time>, {minutes(lead.body)} min read</p></div>
-      <a href={`/${lead.id}/`} tabindex="-1" aria-hidden="true"><img src={`/images/${lead.id}.svg`} width="1200" height="630" alt="" fetchpriority="high" /></a>
-    </article></div></section>}
-  <div class="wrap split">
-    <section class="col" aria-labelledby="latest"><h2 id="latest">Latest</h2>
-      <ul class="rows">{latest.map((p) => <li><h3><a href={`/${p.id}/`}>{p.data.title}</a></h3><span class="meta"><span class="chip" style={`--c:${T(p).color}`}>{T(p).name}</span>{minutes(p.body)} min</span></li>)}</ul>
-      <p class="actions"><a class="btn alt" href="/guides/">See all {posts.length} guides</a></p>
-    </section>
-    <div>
-      <section class="col" aria-labelledby="topics"><h2 id="topics">Topics</h2><ul class="topics">{Object.entries(TOPICS).map(([id, t]) => <li><a class="tag" style={`--c:${t.color}`} href={`/topics/${id}/`}>{t.name} ({posts.filter((p) => p.data.topic === id).length})</a></li>)}</ul></section>
-      <section class="col" aria-labelledby="tool"><div class="promo"><h2 id="tool">Free M3U checker</h2><p>Paste a playlist to find broken lines, duplicates and missing guide IDs. Your file stays on your device.</p><a class="btn light" href="/tools/m3u-checker/">Check a playlist</a></div></section>
-      <section class="col" aria-labelledby="how"><h2 id="how">How we work</h2><p>Prices, laws and device rules link to their source. We cover licensed services and free legal channels only. <a href="/about/">Read how guides are written</a>.</p></section>
+  <section class="hero wrap">
+    <img class="hero-art left" src="/images/hero-left.svg" width="640" height="640" alt="" />
+    <div class="hero-text">
+      <h1>IPTV and M3U playlists, explained clearly</h1>
+      <p class="lead">Set up a player, fix a login, find legal channels and see what services really cost. Nothing here sells streams.</p>
+      <form class="search" action="/guides/" role="search"><label class="vh" for="s">Search guides</label><Icon name="search" /><input id="s" name="q" type="search" placeholder="Try Roku, buffering or EPG" autocomplete="off" /><button class="btn">Search</button></form>
+      <ul class="topics">{Object.entries(TOPICS).map(([id, t]) => <li><a class="pill" style={`--c:${t.color}`} href={`/topics/${id}/`}>{t.name}</a></li>)}</ul>
     </div>
-  </div>
-  {more.length > 0 && <section class="wrap" aria-labelledby="more"><div class="rule"><h2 id="more">More guides</h2><PostList posts={more} cols={3} /></div></section>}
+    <img class="hero-art right" src="/images/hero-right.svg" width="640" height="640" alt="" />
+  </section>
+  <section class="wrap band" aria-labelledby="popular">
+    <h2 id="popular" class="vh">Popular guides</h2>
+    <PostList posts={posts.slice(0, 7)} lead eager={1} />
+    <p class="center"><a class="btn alt" href="/guides/">See all {posts.length} guides</a></p>
+  </section>
+  <section class="wrap band" aria-labelledby="tvguide">
+    <div class="band-head"><h2 id="tvguide">What’s on: every guide, by topic</h2><p>Each row is a topic. The wider the block, the longer the read.</p></div>
+    <TvGuide posts={posts} />
+  </section>
+  <section class="wrap band" aria-labelledby="tool">
+    <div class="try">
+      <div><h2 id="tool">Playlist not loading? Find the broken line</h2><p>Paste your M3U file. The free checker points to bad addresses, duplicates and missing guide IDs. Nothing is uploaded.</p><p><a class="btn" href="/tools/m3u-checker/">Check a playlist</a></p></div>
+      <div class="try-demo" aria-hidden="true"><p>#EXTINF:-1 tvg-id="news",News</p><p>https://example.com/news.m3u8</p><p class="bad">#EXTINF:-1,Channel with no address</p><p>#EXTINF:-1 tvg-id="music",Music</p><p class="bad">https://example.com/news.m3u8</p><p class="verdict"><strong>2 problems found</strong> on lines 3 and 5</p></div>
+    </div>
+  </section>
+  <section class="wrap band how" aria-labelledby="how"><h2 id="how">How these guides are written</h2><p>Prices, laws and device rules link to their source. We cover licensed services and free legal channels only, and we say so when something has not been tested. <a href="/about/">Read more about the site</a>.</p></section>
 </Base>

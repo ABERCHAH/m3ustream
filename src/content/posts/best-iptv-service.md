@@ -5,7 +5,6 @@ description: "Compare the best legal IPTV services in the USA by real yearly cos
 topic: tv-services
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: compare
 order: 3
 related: ['is-iptv-legal', 'free-iptv', 'iptv-firestick']
 ---

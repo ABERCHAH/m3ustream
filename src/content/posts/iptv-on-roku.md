@@ -4,7 +4,6 @@ seoTitle: "IPTV on Roku TV: What Works and What Doesn’t"
 description: "Can you use IPTV on Roku? See which live TV apps work, why M3U playlists often fail and three practical ways to watch your own channels."
 topic: devices
 pubDate: 2026-12-28
-art: remote
 order: 8
 related: ['m3u-iptv-playlist', 'best-iptv-player', 'free-iptv']
 ---

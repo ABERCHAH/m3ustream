@@ -4,7 +4,6 @@ seoTitle: "IPTV EPG: Add a TV Guide and Fix Missing Listings"
 description: "Add an EPG to your IPTV player, then fix blank listings, wrong times and slow guides by checking one ID, one time offset and one link."
 topic: fixes
 pubDate: 2026-12-28
-art: guide
 order: 14
 related: ['m3u-iptv-playlist', 'kodi-iptv', 'best-iptv-player']
 ---
@@ -15,7 +14,7 @@ So there are only three things to check: the link, the ID and the time.
 
 ## How the guide finds your channel
 
-<figure><img src="/images/diagrams/iptv-epg.svg" width="720" height="483" loading="lazy" decoding="async" alt="A playlist and a guide file side by side. Both contain the ID news.example, so the listings match the channel"><figcaption>The ID is the only thing joining the two files.</figcaption></figure>
+<figure><img src="/images/diagrams/iptv-epg.svg" width="720" height="449" loading="lazy" decoding="async" alt="A playlist and a guide file side by side. Both contain the ID news.example, so the listings match the channel"><figcaption>The ID is the only thing joining the two files.</figcaption></figure>
 
 If the two IDs differ by even one letter, that channel stays blank. `CNN.us` and `cnn.us` may count as different, depending on the player.
 

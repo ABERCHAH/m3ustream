@@ -5,7 +5,6 @@ description: "What an IPTV headend does, which equipment it needs and how to pla
 topic: devices
 pubDate: 2026-12-28
 updatedDate: 2026-12-30
-art: rack
 order: 12
 related: ['iptv-encoder', 'what-is-iptv', 'is-iptv-legal']
 ---
