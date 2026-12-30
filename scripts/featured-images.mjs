@@ -30,7 +30,7 @@ function card(id, title, c) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t"><title id="t">${esc(title)} (${SITE.domain})</title>${ground(1200, 630, c)}${scene(id, c, 900, 354, .84)}${lines.map((l, i) => text(bold, l, 60, y0 + i * lh, size, INK)).join('')}${badge(60, 526, 1.12)}</svg>`;
 }
 const cover = (id, title, c) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="t"><title id="t">${esc(title)} (${SITE.domain})</title>${ground(800, 450, c)}${scene(id, c, 400, 288, .7)}${badge(20, 394, .8)}</svg>`;
-const out = 'public/images'; fs.mkdirSync(`${out}/covers`, { recursive: true });
+const out = 'public/images'; fs.mkdirSync(`${out}/covers`, { recursive: true }); fs.mkdirSync(`${out}/og`, { recursive: true });
 const save = async (id, title, c) => { const s = card(id, title, c); fs.writeFileSync(`${out}/${id}.svg`, s); await sharp(Buffer.from(s)).png({ palette: true, quality: 92 }).toFile(`${out}/${id}.png`); fs.writeFileSync(`${out}/covers/${id}.svg`, cover(id, title, c)); };
 let n = 0; const topicOf = {};
 for (const f of fs.readdirSync('src/content/posts').filter((f) => f.endsWith('.md'))) {
@@ -38,6 +38,8 @@ for (const f of fs.readdirSync('src/content/posts').filter((f) => f.endsWith('.m
   topicOf[id] = data.topic; if (!SCENES[id]) console.warn(`No scene for ${id} in scripts/art.mjs, using the default one`);
   await save(id, data.title, TOPICS[data.topic]); n++;
 }
+// Wide pictures without a title, shared by all translations of an article.
+for (const id of new Set(fs.readdirSync('src/content/i18n', { recursive: true }).map(String).filter((f) => f.endsWith('.md')).map((f) => path.basename(f, '.md')))) { const c = TOPICS[topicOf[id]]; await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${ground(1200, 630, c)}${scene(id, c, 600, 396, .98)}${badge(40, 550, 1)}</svg>`)).png({ palette: true, quality: 92 }).toFile(`${out}/og/${id}.png`); }
 const dn = drawDiagrams({ bold, mid, topicOf, colors: Object.fromEntries(Object.entries(TOPICS).map(([k, v]) => [k, v.color])), domain: SITE.domain });
 // Free-standing scenes for the home page: no background, no stage.
 for (const [name, id, c] of [['left', 'what-is-iptv', '#FFC72E'], ['right', 'best-iptv-player', '#FF9478']]) fs.writeFileSync(`${out}/hero-${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -400 640 640" width="640" height="640"><title>${esc(SITE.tagline)}</title>${SCENES[id](c, t).replaceAll(INK, '#3A3D96').replaceAll('#05052B', '#282A70')}</svg>`); // lighter frames, so they show on dark pages too

@@ -1,0 +1,11 @@
+---
+import { LANGS, UI, tag } from '../i18n.mjs';
+const { lang, page, langs } = Astro.props; // page: path without the language, langs: languages this page exists in
+const href = (l: string) => { const p = langs.includes(l) ? page : '/'; return l === 'en' ? p : `/${l}${p}`; };
+---
+<details class="lang">
+  <summary><span class="vh">{UI[lang as 'en'].language}: </span><span>{lang.toUpperCase()}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary>
+  <div class="lang-list"><p>{UI[lang as 'en'].language}</p>
+    <ul>{Object.entries(LANGS).map(([l, x]: any) => <li><a href={href(l)} hreflang={tag(l)} lang={tag(l)} aria-current={l === lang ? 'true' : undefined}><span class="code" aria-hidden="true">{l.toUpperCase()}</span><bdi>{x.name}</bdi></a></li>)}</ul>
+  </div>
+</details>

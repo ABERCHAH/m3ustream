@@ -5,19 +5,23 @@ import '../styles/global.css';
 import bodyFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import headFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { SITE, TOPICS } from '../site.config.mjs';
-interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; published?: Date; modified?: Date; section?: string; noindex?: boolean; schema?: object[]; }
-const { title, description, image = '/images/default.png', imageAlt = `${SITE.name}: ${SITE.tagline}`, type = 'website', published, modified, section, noindex: hide = false, schema = [] } = Astro.props;
+import LangMenu from '../components/LangMenu.astro';
+import { LANGS, UI, SLUGS, tag } from '../i18n.mjs';
+interface Props { title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; published?: Date; modified?: Date; section?: string; noindex?: boolean; lang?: string; page?: string; langs?: string[]; schema?: object[]; }
+const { title, description, image = '/images/default.png', imageAlt = `${SITE.name}: ${SITE.tagline}`, type = 'website', published, modified, section, noindex: hide = false, lang = 'en', page = '/', langs = ['en'], schema = [] } = Astro.props;
 const noindex = hide || SITE.temporary;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const img = new URL(image, Astro.site).href;
 const full = title.includes(SITE.name) || title.length > 45 ? title : `${title} | ${SITE.name}`;
 const org = { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/`, logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png`, width: 512, height: 512 } };
 const web = { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, inLanguage: SITE.lang, publisher: { '@id': org['@id'] } };
+const L = LANGS[lang as 'en'] as any, u = UI[lang as 'fr'], en = lang === 'en', root = en ? '/' : `/${lang}/`;
+const at = (l: string) => `${SITE.url}${l === 'en' ? '' : `/${l}`}${page}`;
 const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, web, ...schema] }).replace(/</g, '\\u003c');
 const here = Astro.url.pathname;
 ---
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={en ? SITE.lang : tag(lang)} dir={L.dir}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +29,8 @@ const here = Astro.url.pathname;
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
   {!noindex && <link rel="canonical" href={canonical} />}
+  {langs.length > 1 && [...langs.map((l) => <link rel="alternate" hreflang={tag(l)} href={at(l)} />), <link rel="alternate" hreflang="x-default" href={at('en')} />]}
+  <meta property="og:locale" content={(en ? 'en-US' : ({ ar: 'ar-AR' } as any)[lang] ?? L.locale).replace('-', '_')} />
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
@@ -49,33 +55,40 @@ const here = Astro.url.pathname;
   <script type="application/ld+json" is:inline set:html={graph} />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{u.skip}</a>
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
-      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="vh">Menu</span></button>
+      <a class="brand" href={root}><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="vh">{u.menu}</span></button>
       <nav id="nav" aria-label="Main"><ul>
-        <li><a href="/guides/" aria-current={here === '/guides/' ? 'page' : undefined}>All guides</a></li>
-        {Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`} aria-current={here === `/topics/${id}/` ? 'page' : undefined} style={`--c:${t.color}`}>{t.name}</a></li>)}
-        <li><a class="btn" href="/tools/m3u-checker/">M3U checker</a></li>
+        {en ? <Fragment><li><a href="/guides/" aria-current={here === '/guides/' ? 'page' : undefined}>All guides</a></li>
+        {Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`} aria-current={here === `/topics/${id}/` ? 'page' : undefined}>{t.name}</a></li>)}</Fragment>
+        : SLUGS.map((s, i) => <li><a href={`${root}${s}/`} aria-current={here === `${root}${s}/` ? 'page' : undefined}>{u.short[i]}</a></li>)}
+        <li><a class="btn" href="/tools/m3u-checker/" hreflang="en">{u.checker}</a></li>
       </ul></nav>
-      <button class="mode" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <LangMenu lang={lang} page={page} langs={langs} />
+      <button class="mode" type="button" aria-label={u.mode}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
     </div>
   </header>
   <main id="main"><slot /></main>
   <footer class="foot"><div class="testcard" aria-hidden="true"></div>
     <div class="wrap foot-in">
-      <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
-      <p>Guides to licensed services, free legal channels and playlists you own. We do not sell or link to unlicensed streams.</p></div>
-      <nav aria-label="Topics in footer"><h2>Read</h2><ul><li><a href="/guides/">All guides</a></li>{Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`}>{t.name}</a></li>)}<li><a href="/rss.xml">RSS feed</a></li></ul></nav>
+      <div><a class="brand" href={root}><img src="/favicon.svg" width="34" height="34" alt="" />{SITE.name}</a>
+      <p>{en ? 'Guides to licensed services, free legal channels and playlists you own. We do not sell or link to unlicensed streams.' : u.foot}</p></div>
+      {en ? <Fragment><nav aria-label="Topics in footer"><h2>Read</h2><ul><li><a href="/guides/">All guides</a></li>{Object.entries(TOPICS).map(([id, t]) => <li><a href={`/topics/${id}/`}>{t.name}</a></li>)}<li><a href="/rss.xml">RSS feed</a></li></ul></nav>
       <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/tools/m3u-checker/">M3U checker</a></li></ul></nav>
-      <nav aria-label="Site"><h2>Site</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclosure/">Affiliate disclosure</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/copyright/">Copyright requests</a></li></ul></nav>
+      <nav aria-label="Site"><h2>Site</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclosure/">Affiliate disclosure</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/copyright/">Copyright requests</a></li></ul></nav></Fragment> : <Fragment>
+      <nav aria-label={u.guides}><h2>{u.guides}</h2><ul>{SLUGS.map((s, i) => <li><a href={`${root}${s}/`}>{u.short[i]}</a></li>)}</ul></nav>
+      <nav aria-label={u.site}><h2>{u.site}</h2><ul lang="en" dir="ltr"><li><a href="/guides/">All guides</a></li><li><a href="/tools/m3u-checker/">M3U checker</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav></Fragment>}
     </div>
   </footer>
   <script>
     const menu = document.querySelector('.menu')!;
     menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { menu.setAttribute('aria-expanded', 'false'); (menu as HTMLElement).focus(); } });
+    const lm = document.querySelector<HTMLDetailsElement>('.lang')!;
+    document.addEventListener('click', (e) => { if (!lm.contains(e.target as Node)) lm.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lm.open) { lm.open = false; lm.querySelector('summary')!.focus(); } });
     document.querySelector('.mode')?.addEventListener('click', () => {
       const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       r.dataset.theme = dark ? 'light' : 'dark';

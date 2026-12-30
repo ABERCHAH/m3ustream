@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import Icon from '../../components/Icon.astro';
+import Toc from '../../components/Toc.astro';
+import { render } from 'astro:content';
+import { SITE, TOPICS } from '../../site.config.mjs';
+import { LANGS, UI, tag, topicName } from '../../i18n.mjs';
+import { getTranslated, langsOf, fmt } from '../../lib';
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of Object.keys(LANGS).filter((l) => l !== 'en')) { const all = await getTranslated(lang); for (const post of all) out.push({ params: { lang, slug: post.id }, props: { post, others: all.filter((p) => p.id !== post.id), langs: await langsOf(post.id) } }); }
+  return out;
+}
+const { post, others, langs } = Astro.props; const { lang } = Astro.params as { lang: 'fr' };
+const d = post.data, u = UI[lang], c = TOPICS[d.topic as 'fixes'].color, topic = topicName(lang, d.topic), home = `/${lang}/`, url = `${SITE.url}/${lang}/${post.id}/`;
+const { Content, headings } = await render(post.entry);
+const schema = [
+  { '@type': 'BlogPosting', '@id': `${url}#article`, headline: d.title, description: d.description, image: [`${SITE.url}/images/og/${post.id}.png`], datePublished: d.pubDate.toISOString(), dateModified: d.updatedDate.toISOString(), author: { '@type': 'Person', name: SITE.author.name, url: `${SITE.url}/about/` }, publisher: { '@id': `${SITE.url}/#organization` }, mainEntityOfPage: url, inLanguage: tag(lang), translationOfWork: { '@id': `${SITE.url}/${post.id}/#article` } },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: u.home, item: `${SITE.url}${home}` }, { '@type': 'ListItem', position: 2, name: d.title, item: url }] },
+];
+---
+<Base title={d.seoTitle} description={d.description} image={`/images/og/${post.id}.png`} imageAlt={d.title} type="article" published={d.pubDate} modified={d.updatedDate} section={topic} schema={schema} lang={lang} page={`/${post.id}/`} langs={langs}>
+  <article class="wrap art" style={`--c:${c}`}>
+    <header class="art-head">
+      <nav class="crumbs" aria-label={u.home}><ol><li><a href={home}>{u.home}</a></li><li aria-current="page">{d.seoTitle}</li></ol></nav>
+      <h1>{d.title}</h1>
+      <p class="meta"><span class="pill">{topic}</span><span class="with-icon"><Icon name="user" /><span>{u.by} <a href="/about/" hreflang="en" rel="author">{SITE.author.name}</a></span></span><span class="with-icon"><Icon name="date" /><span>{u.updated} <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{fmt(d.updatedDate, LANGS[lang].locale)}</time></span></span><span class="with-icon"><Icon name="clock" />{post.min} {u.minread}</span></p>
+      <img class="feature" src={`/images/covers/${post.id}.svg`} width="800" height="450" alt={d.title} fetchpriority="high" />
+    </header>
+    <aside class="side" aria-label={u.contents}><Toc title={u.contents} headings={headings} /></aside>
+    <div class="prose"><Content /><p class="note">{u.note} <a href={`/${post.id}/`} hreflang="en">{u.orig}</a></p></div>
+    <div class="art-end"><div class="try small"><div><h2>{u.tryT}</h2><p>{u.tryP}</p></div><a class="btn" href="/tools/m3u-checker/" hreflang="en">{u.tryB}</a></div></div>
+  </article>
+  <section class="wrap band"><div class="band-head"><h2>{u.next}</h2></div><PostList posts={others} lang={lang} /></section>
+</Base>

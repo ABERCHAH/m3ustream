@@ -15,4 +15,9 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
   }),
 });
-export const collections = { posts };
+// Translations: src/content/i18n/<language>/<slug>.md
+const i18n = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './src/content/i18n' }),
+  schema: z.object({ title: z.string().max(90), seoTitle: z.string().max(62), description: z.string().min(50).max(160), updatedDate: z.coerce.date() }),
+});
+export const collections = { posts, i18n };

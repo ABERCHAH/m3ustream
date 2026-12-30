@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import Toc from '../components/Toc.astro';
 import Icon from '../components/Icon.astro';
 import { render } from 'astro:content';
 import { SITE, TOPICS } from '../site.config.mjs';
-import { getPosts, minutes, fmt } from '../lib';
+import { getPosts, langsOf, minutes, fmt } from '../lib';
 export async function getStaticPaths() {
   const all = await getPosts();
   return all.map((post) => ({ params: { slug: post.id }, props: { post, siblings: all.filter((p) => p.data.topic === post.data.topic), related: post.data.related.map((r) => all.find((p) => p.id === r)).filter(Boolean) } }));
@@ -13,8 +14,8 @@ const { post, related, siblings } = Astro.props;
 const d = post.data;
 const topic = TOPICS[d.topic];
 const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2);
 const url = `${SITE.url}/${post.id}/`;
+const langs = await langsOf(post.id);
 const updated = d.updatedDate ?? d.pubDate;
 const author = SITE.author.type === 'Person' ? { '@type': 'Person', name: SITE.author.name, url: `${SITE.url}/about/` } : { '@id': `${SITE.url}/#organization` };
 const alt = `Illustration for the guide "${d.title}"`;
@@ -26,7 +27,7 @@ const schema = [
     { '@type': 'ListItem', position: 3, name: d.title, item: url } ] },
 ];
 ---
-<Base title={d.seoTitle} description={d.description} image={`/images/${post.id}.png`} imageAlt={alt} type="article" published={d.pubDate} modified={d.updatedDate} section={topic.name} schema={schema}>
+<Base title={d.seoTitle} description={d.description} image={`/images/${post.id}.png`} imageAlt={alt} type="article" published={d.pubDate} modified={d.updatedDate} section={topic.name} schema={schema} page={`/${post.id}/`} langs={langs}>
   <article class="wrap art" style={`--c:${topic.color}`}>
     <header class="art-head">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href={`/topics/${d.topic}/`}>{topic.name}</a></li><li aria-current="page">{d.seoTitle}</li></ol></nav>
@@ -35,7 +36,7 @@ const schema = [
       <img class="feature" src={`/images/covers/${post.id}.svg`} width="800" height="450" alt={alt} fetchpriority="high" />
     </header>
     <aside class="side" aria-label="Contents">
-      <details class="toc" open><summary>In this guide</summary><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
+      <Toc title="In this guide" headings={headings} />
     </aside>
     <div class="prose"><Content /></div>
     <div class="art-end">
@@ -45,13 +46,3 @@ const schema = [
   </article>
   {related.length > 0 && <section class="wrap band"><div class="band-head"><h2>Read next</h2></div><PostList posts={related} /></section>}
 </Base>
-<script>
-  // Contents list: closed on small screens, and marks the section you are reading.
-  const box = document.querySelector<HTMLDetailsElement>('.toc');
-  if (box) {
-    if (matchMedia('(max-width: 75rem)').matches) box.open = false;
-    const links = [...box.querySelectorAll('a')], heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
-    const mark = () => { let n = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) n = i; }); links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
-    new IntersectionObserver(mark, { rootMargin: '-150px 0px 0px 0px', threshold: [0, 1] }).observe(heads[0]); addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
-  }
-</script>

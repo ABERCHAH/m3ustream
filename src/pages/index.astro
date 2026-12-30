@@ -4,10 +4,11 @@ import PostList from '../components/PostList.astro';
 import TvGuide from '../components/TvGuide.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, TOPICS } from '../site.config.mjs';
+import { LANGS } from '../i18n.mjs';
 import { getPosts } from '../lib';
 const posts = await getPosts();
 ---
-<Base title={`${SITE.name}: IPTV and M3U Playlist Help`} description={SITE.description}>
+<Base title={`${SITE.name}: IPTV and M3U Playlist Help`} description={SITE.description} langs={Object.keys(LANGS)}>
   <section class="hero wrap">
     <img class="hero-art left" src="/images/hero-left.svg" width="640" height="640" alt="" />
     <div class="hero-text">

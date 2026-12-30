@@ -1,0 +1,14 @@
+---
+const { title, headings } = Astro.props;
+---
+<details class="toc" open><summary>{title}</summary><ol>{headings.filter((h: any) => h.depth === 2).map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
+<script>
+  // Contents list: closed on small screens, and marks the section you are reading.
+  const box = document.querySelector<HTMLDetailsElement>('.toc');
+  if (box) {
+    if (matchMedia('(max-width: 75rem)').matches) box.open = false;
+    const links = [...box.querySelectorAll('a')], heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+    const mark = () => { let n = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) n = i; }); links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); };
+    new IntersectionObserver(mark, { rootMargin: '-150px 0px 0px 0px', threshold: [0, 1] }).observe(heads[0]); addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
+  }
+</script>

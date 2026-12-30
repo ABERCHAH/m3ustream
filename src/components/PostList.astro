@@ -2,7 +2,9 @@
 import Icon from './Icon.astro';
 import { TOPICS } from '../site.config.mjs';
 import { minutes, day } from '../lib';
-const { posts, level = 'h3', eager = 0, lead = false } = Astro.props;
+import { LANGS, UI, topicName } from '../i18n.mjs';
+const { posts, level = 'h3', eager = 0, lead = false, lang = 'en' } = Astro.props;
+const u = UI[lang as 'en'], base = lang === 'en' ? '/' : `/${lang}/`;
 const H = level;
 ---
 <ul class:list={['cards', lead && 'has-lead']}>
@@ -10,10 +12,10 @@ const H = level;
     <li class="card" data-topic={p.data.topic} style={`--c:${t.color}`}>
       <img src={`/images/covers/${p.id}.svg`} width="800" height="450" alt="" loading={i < eager ? 'eager' : 'lazy'} fetchpriority={lead && i === 0 ? 'high' : undefined} decoding="async" />
       <div class="card-in">
-        <p class="meta"><span class="pill">{t.name}</span><span class="with-icon"><Icon name="clock" />{minutes(p.body)} min</span></p>
-        <H><a href={`/${p.id}/`}>{p.data.title}</a></H>
+        <p class="meta"><span class="pill">{topicName(lang, p.data.topic) ?? t.name}</span><span class="with-icon"><Icon name="clock" />{p.min ?? minutes(p.body)} {u.min}</span></p>
+        <H><a href={`${base}${p.id}/`}>{p.data.title}</a></H>
         <p class="excerpt">{p.data.description}</p>
-        <p class="card-foot"><time class="with-icon" datetime={d.toISOString().slice(0, 10)}><Icon name="date" />{day(d)}</time><span class="more" aria-hidden="true">Read guide</span></p>
+        <p class="card-foot"><time class="with-icon" datetime={d.toISOString().slice(0, 10)}><Icon name="date" />{day(d, LANGS[lang as 'en'].locale)}</time><span class="more" aria-hidden="true">{u.read}</span></p>
       </div>
     </li>); })}
 </ul>

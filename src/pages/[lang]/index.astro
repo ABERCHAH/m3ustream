@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { LANGS, UI } from '../../i18n.mjs';
+import { getTranslated } from '../../lib';
+export const getStaticPaths = () => Object.keys(LANGS).filter((l) => l !== 'en').map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as 'fr'; const u = UI[lang];
+const posts = await getTranslated(lang);
+---
+<Base title={u.title} description={u.desc} lang={lang} page="/" langs={Object.keys(LANGS)}>
+  <section class="hero wrap">
+    <img class="hero-art left" src="/images/hero-left.svg" width="640" height="640" alt="" />
+    <div class="hero-text"><h1>{u.h1}</h1><p class="lead">{u.lead}</p></div>
+    <img class="hero-art right" src="/images/hero-right.svg" width="640" height="640" alt="" />
+  </section>
+  <section class="wrap band" id="guides" aria-labelledby="g"><h2 id="g" class="vh">{u.guides}</h2><PostList posts={posts} lang={lang} eager={3} /></section>
+  <section class="wrap band"><div class="try small"><div><h2>{u.tryT}</h2><p>{u.tryP}</p></div><a class="btn" href="/tools/m3u-checker/" hreflang="en">{u.tryB}</a></div></section>
+  <section class="wrap band how"><h2>{u.moreT}</h2><p>{u.moreP}</p><p><a class="btn alt" href="/guides/" hreflang="en">{u.moreB}</a></p></section>
+</Base>

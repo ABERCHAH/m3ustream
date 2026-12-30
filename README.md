@@ -27,3 +27,7 @@ Then add the site to Google Search Console and submit `/sitemap-index.xml`.
 
 ## Design toolkit
 `.claude/skills/ui-ux-pro-max` is from github.com/nextlevelbuilder/ui-ux-pro-max-skill (MIT).
+
+## Languages
+
+English is at the root. Other languages live in their own folder, such as `/fr/`. To translate another article, add `src/content/i18n/<language>/<slug>.md` with title, seoTitle, description and updatedDate, and use the same file name as the English article. The menu, language tags and cards update by themselves. Interface texts are in `src/i18n.mjs`.
