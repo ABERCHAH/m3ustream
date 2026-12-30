@@ -41,7 +41,7 @@ const schema = [
     <div class="prose"><Content /></div>
     <div class="art-end">
       <div class="try small"><div><h2>Is your playlist the problem?</h2><p>Find broken lines and duplicate channels in seconds. Your file stays on your device.</p></div><a class="btn" href="/tools/m3u-checker/">Check a playlist</a></div>
-      {siblings.length > 1 && <nav class="sib" aria-label={`More in ${topic.name}`}><h2>More in {topic.name.toLowerCase()}</h2><ul>{siblings.filter((p) => p.id !== post.id).map((p) => <li><a href={`/${p.id}/`}>{p.data.seoTitle}</a></li>)}</ul></nav>}
+      {siblings.length > 1 && <nav class="sib" aria-label={`More in ${topic.name}`}><h2>More in {topic.name.startsWith("TV") ? topic.name : topic.name.toLowerCase()}</h2><ul>{siblings.filter((p) => p.id !== post.id).map((p) => <li><a href={`/${p.id}/`}>{p.data.seoTitle}</a></li>)}</ul></nav>}
     </div>
   </article>
   {related.length > 0 && <section class="wrap band"><div class="band-head"><h2>Read next</h2></div><PostList posts={related} /></section>}
