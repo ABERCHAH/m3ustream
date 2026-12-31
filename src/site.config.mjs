@@ -10,7 +10,7 @@ export const SITE = {
   url: host ? `https://${host}` : 'https://m3ulinklist.com',
   tagline: 'Plain-English help for IPTV and M3U playlists',
   description: 'Clear guides to IPTV and M3U playlists: set up your player, fix errors, compare legal TV services and find free channels you can trust.',
-  email: 'm3ustream47@gmail.com',
+  email: 'contact@m3ulinklist.com',
   author: { type: 'Person', name: 'Yaber' },
   lang: 'en-US',
 };
